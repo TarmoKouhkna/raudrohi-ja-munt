@@ -269,6 +269,7 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .tarot[open] summary::after{content:" · peida"}
 .tarot p{margin:6px 0 0;color:var(--ink);font-size:14px;line-height:1.55;max-width:70ch}
 .tarot .tarot-src{color:var(--muted);font-size:12px}
+.tarot .tarot-src a{color:var(--jade)}
 .ctarot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ctarot > div{background:var(--sunk);border-radius:10px;padding:10px 14px}
 .ctarot h4{margin:0 0 6px;font-size:13px;font-weight:600}
@@ -981,9 +982,9 @@ function oldNameHTML(h){
    Prints = õhk, Printsess = maa) on ülemine trigramm, mast (Keppide = tuli, Karikate = vesi, Mõõkade = õhk, Ketaste = maa) alumine –
    „tule veeline osa“ = Keppide kuninganna = Järv Äikese kohal = 17. Reegel on kontrollitud Crowley tekstiga (16/16). */
 const C_EL = ['zhen','dui','xun','gen'];
-const C_RANK = [['rüütel','Knight','tuline'],['kuninganna','Queen','veeline'],['prints','Prince','õhuline'],['printsess','Princess','maine']];
-const C_SUIT = [['Keppide','Wands','tule','tuli'],['Karikate','Cups','vee','vesi'],['Mõõkade','Swords','õhu','õhk'],['Ketaste','Disks','maa','maa']];
-const C_SUN = {11:['Keppide kolm „Voorus“','Three of Wands, Virtue','Päike Jääras'],20:['Karikate kuus „Nauding“','Six of Cups, Pleasure','Päike Skorpionis'],43:['Mõõkade kümme „Häving“','Ten of Swords, Ruin','Päike Kaksikutes'],2:['Ketaste neli „Võim“','Four of Disks, Power','Päike Kaljukitses'],33:['Ketaste kaheksa „Kaalutlevus“','Eight of Disks, Prudence','Päike Neitsis']};
+const C_RANK = [['rüütel','Knight','tuline','King'],['kuninganna','Queen','veeline','Queen'],['prints','Prince','õhuline','Knight'],['printsess','Princess','maine','Page']];
+const C_SUIT = [['Keppide','Wands','tule','tuli','Wands'],['Karikate','Cups','vee','vesi','Cups'],['Mõõkade','Swords','õhu','õhk','Swords'],['Ketaste','Disks','maa','maa','Coins']];
+const C_SUN = {11:['Keppide kolm „Voorus“','Three of Wands, Virtue','Päike Jääras','Three of Wands'],20:['Karikate kuus „Nauding“','Six of Cups, Pleasure','Päike Skorpionis','Six of Cups'],43:['Mõõkade kümme „Häving“','Ten of Swords, Ruin','Päike Kaksikutes','Ten of Swords'],2:['Ketaste neli „Võim“','Four of Disks, Power','Päike Kaljukitses','Four of Coins'],33:['Ketaste kaheksa „Kaalutlevus“','Eight of Disks, Prudence','Päike Neitsis','Eight of Coins']};
 /* Kaartide tähendused: algupärased kokkuvõtted Crowley „The Book of Thoth“ kirjelduste põhjal, mitte tõlge. */
 const C_MEANING = {
   51:"Puhas tuli: kiire, julge, uhke ja helde energia, mis sööstab otse sihi poole. Nõrkus on paindumatus – kui esimene katse ei õnnestu, pole tal varuplaani, ja vales suunas võib see jõud muutuda tormakaks ja julmaks. Ka heksagramm „Vapustus“ on äkiline jõud, mis raputab ja paneb liikuma.",
@@ -1011,12 +1012,12 @@ const C_MEANING = {
 
 const CROWLEY = (()=>{ const m={};
   C_SUIT.forEach((su,si)=>C_RANK.forEach((ra,ri)=>{ const h=HEX.find(x=>x.upper===C_EL[ri] && x.lower===C_EL[si]);
-    m[h.n]=[`${su[0]} ${ra[0]}`, `${ra[1]} of ${su[1]}`, `${su[2]} ${ra[2]} osa`]; }));
+    m[h.n]=[`${su[0]} ${ra[0]}`, `${ra[1]} of ${su[1]}`, `${su[2]} ${ra[2]} osa`, `${ra[3]} of ${su[4]}`]; }));
   for(const [n,v] of Object.entries(C_SUN)) m[n]=v;
   return m; })();
 function crowleyHTML(h){
   const c=CROWLEY[h.n]; if(!c) return '';
-  return `<details class="tarot"><summary>Crowley Thothi tarot: <b>${c[0]}</b> (${c[1]}) – ${c[2]}.</summary><p>${C_MEANING[h.n]}</p><p class="tarot-src">Kokkuvõte Crowley raamatu „The Book of Thoth“ (1944) kirjelduse põhjal.</p></details>`;
+  return `<details class="tarot"><summary>Crowley Thothi tarot: <b>${c[0]}</b> (${c[1]}) – ${c[2]}.</summary><p>${C_MEANING[h.n]}</p><p class="tarot-src">Kokkuvõte Crowley raamatu „The Book of Thoth“ (1944) kirjelduse põhjal.</p><p class="tarot-src"><a href="https://en.wikipedia.org/wiki/${c[3].replace(/ /g,'_')}" target="_blank" rel="noopener">Loe lisaks Wikipediast: ${c[3]}</a> – ingliskeelne artikkel kirjeldab Rider–Waite'i pakki, kus sellele kaardile vastab ${c[3]}.</p></details>`;
 }
 function crowleyGuideHTML(){
   return C_SUIT.map((su,si)=>`<div><h4>${su[0][0]+su[0].slice(1)} <small>(${su[1]} · ${su[3]} ${TRI[C_EL[si]].sym})</small></h4><ul>`

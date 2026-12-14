@@ -244,6 +244,15 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .guide strong{font-family:var(--f-display);font-size:19px}
 .guide p{margin:0;max-width:75ch}
 .guide small{color:var(--muted)}
+.summary{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--bronze);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.summary h3{margin:0;font-family:var(--f-display);font-size:19px;font-weight:600}
+.summary .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.summary .k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.summary .v{font-size:15px;line-height:1.5;max-width:80ch}
+.summary .v b{font-weight:600}
+.summary .note{font-size:13px;color:var(--muted);margin:2px 0 0}
+@media (max-width: 480px){ .summary .row{grid-template-columns:minmax(0,1fr);gap:0} }
+.q-hint{margin:6px 0 0;font-size:13px;color:var(--bronze);line-height:1.45}
 .slip-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
 .slip-box h3{font-family:var(--f-display);font-size:19px;font-weight:600;margin:0 0 4px}
 .slip-box p{margin:0 0 6px;max-width:68ch;font-size:14px}
@@ -504,6 +513,7 @@ footer a{color:inherit}
             <span class="q-title">Sinu küsimus</span>
             <textarea id="question" rows="2" placeholder="Üks selge küsimus, nt „Kuidas alustada uuel töökohal?“"></textarea>
           </label>
+          <p class="q-hint" id="qHint" hidden>I Ching ei vasta „jah“ ega „ei“ – see kirjeldab olukorda ja hoiakut. Proovi küsida näiteks „Mida pean … juures silmas pidama?“ või „Kuidas …?“.</p>
           <p class="guide-link">Esimest korda? <a href="#juhend">Loe, kuidas küsimust esitada ja vastust lugeda</a>.</p>
           <div class="seg" role="group" aria-label="Heitmise viis">
             <button type="button" id="mYarrow" aria-pressed="true">Raudrohuvarred</button>
@@ -619,7 +629,7 @@ footer a{color:inherit}
           <p>Hea küsimus on avatud ja puudutab sind ennast. I Ching ei ennusta kindlat tulevikku, vaid aitab olukorda uue nurga alt näha.</p>
           <div class="qex">
             <div class="good"><span class="adv-h">Hästi töötab</span><ul><li>„Kuidas peaksin suhtuma uude tööpakkumisse?“</li><li>„Mida pean praegu meie suhtes mõistma?“</li><li>„Milline hoiak aitab mul seda projekti edasi viia?“</li></ul></div>
-            <div class="bad"><span class="adv-h">Töötab halvemini</span><ul><li>„Kas ma saan selle töö?“ – jah/ei-küsimus</li><li>„Mida mu ülemus minust arvab?“ – teise inimese mõtted</li><li>„Millal ma kohtan oma armastust?“ – kindel ennustus</li></ul></div>
+            <div class="bad"><span class="adv-h">Töötab halvemini</span><ul><li>„Kas ma saan selle töö?“ – jah/ei-küsimus (rakendus annab sellise küsimuse puhul märku)</li><li>„Mida mu ülemus minust arvab?“ – teise inimese mõtted</li><li>„Millal ma kohtan oma armastust?“ – kindel ennustus</li></ul></div>
           </div>
           <p>Hoia küsimust heitmise ajal meeles. Küsi sama asja kohta üks kord. Kui vastus ei meeldi, ära heida kohe uuesti, vaid mõtle sellele.</p>
         </section>
@@ -635,10 +645,11 @@ footer a{color:inherit}
 
         <section class="gsec">
           <h3>3. Loe vastust</h3>
+          <p>Lugemise alguses on kast <strong>„Lühidalt“</strong>: mis on praegu, milline joon on võtmekoht ja kuhu olukord liigub. Allpool on kõik see lähemalt:</p>
           <ol>
             <li><strong>Põhiheksagramm</strong> kirjeldab sinu praegust olukorda. Alusta selle selgitusest ning osadest „Mida teha“ ja „Millest hoiduda“.</li>
             <li><strong>Muutuvad jooned</strong> (6 ja 9) on vastuse kõige isiklikum osa – need näitavad, mis su olukorras praegu liigub. Rakendus märgib ära, millisele joonele anda kõige rohkem kaalu.</li>
-            <li><strong>Seotud heksagramm</strong> tekib, kui muutuvad jooned pöörduvad oma vastandiks. See näitab, kuhu olukord liigub.</li>
+            <li><strong>Seotud heksagramm</strong> tekib, kui muutuvad jooned pöörduvad oma vastandiks. See näitab, kuhu olukord liigub – suunda, mida saad oma valikutega mõjutada, mitte kindlat lõpptulemust.</li>
             <li><strong>Klassikaline tekst</strong> on iidne ja kujundlik. Sellel on kolm osa: <em>otsus</em> annab heksagrammi üldise tähenduse, <em>pilt</em> seob kaks trigrammi looduspildiks ja ütleb, mida õilis inimene sellest õpib, ning <em>jooned</em> räägivad iga joone kohta eraldi. Loe seda pärast tänapäevast seletust ja vaata, mis sinu olukorda kõnetab.</li>
           </ol>
           <p>Kui ükski joon ei muutu, on olukord praegu stabiilne ja vastuseks on põhiheksagramm tervikuna.</p>
@@ -732,13 +743,13 @@ footer a{color:inherit}
           <div class="shichen" id="shichen"></div>
           <p><strong>Keha ja kasutus (<span lang="zh-Hant">體用</span>).</strong> Ploomiõie numeroloogias on vastuse lugemiseks oma viis. Trigramm, kus muutuvat joont ei ole, on <em>keha</em> – sina ise ja sinu olukord. Trigramm, kus on muutuv joon, on <em>kasutus</em> – asi, mille kohta küsid. Kummalgi on üks viiest elemendist (vt „Trigrammid“) ja nende suhe näitab vastuse üldist suunda:</p>
           <ul>
-            <li><strong>Kasutus toidab keha</strong> – väga soodne: abi ja tugi tulevad väljastpoolt.</li>
-            <li><strong>Sama element</strong> – soodne: asjad sobivad kokku ja liiguvad sujuvalt.</li>
-            <li><strong>Keha valitseb kasutust</strong> – soodne, kuid nõuab pingutust.</li>
+            <li><strong>Kasutus toidab keha</strong> – toetav: abi ja tugi tulevad väljastpoolt.</li>
+            <li><strong>Sama element</strong> – sujuv: asjad sobivad kokku ja liiguvad loomulikult.</li>
+            <li><strong>Keha valitseb kasutust</strong> – jõukohane: edu nõuab pingutust.</li>
             <li><strong>Keha toidab kasutust</strong> – kulutav: annad rohkem, kui saad.</li>
-            <li><strong>Kasutus valitseb keha</strong> – ebasoodne: olukord surub sinu peale.</li>
+            <li><strong>Kasutus valitseb keha</strong> – ettevaatust: olukord surub sinu peale, ära sunni asju.</li>
           </ul>
-          <p>„Meihua Yishu“ ütleb lühidalt: „sama element on soodne, kahjustamine ebasoodne ja keha toitmine samuti halb märk“ (<span lang="zh-Hant">比和為吉克為凶，生用亦為凶兆矣</span>). Rakendus näitab keha ja kasutust iga „Küsimusest“ ja „Aja põhjal“ lugemise juures.</p>
+          <p>„Meihua Yishu“ ütleb lühidalt: „sama element on soodne, kahjustamine ebasoodne ja keha toitmine samuti halb märk“ (<span lang="zh-Hant">比和為吉克為凶，生用亦為凶兆矣</span>). Traditsioon nimetab neid suhteid soodsaks või ebasoodsaks. Rakendus näitab neid vastuse <em>toonina</em> – see ütleb, millise hoiakuga asja juurde minna, mitte seda, kuidas see lõpeb. Keha ja kasutus on näha iga „Küsimusest“ ja „Aja põhjal“ lugemise juures.</p>
           <p>Ploomiõie traditsioonis võetakse arve ka sellest, mida parasjagu näed või kuuled – näiteks lindude arv puul või kellalöökide arv.</p>
         </section>
 
@@ -1046,11 +1057,11 @@ const SHUOGUA = {qian:['isa','pea','hobune'], kun:['ema','kõht','härg'], zhen:
 const triByBits = b => Object.keys(TRI).find(k=>TRI[k].bits===b);
 /* Keha ja kasutus (體用): trigramm ilma muutuva jooneta on keha, muutuva joonega kasutus. Ainult ühe muutuva joonega lugemisel. */
 const TIYONG = {
-  same:['Sama element','soodne','Keha ja kasutus on sama elemendiga: sina ja asi, mille kohta küsid, sobite kokku ning asjad liiguvad sujuvalt.'],
-  yongGen:['Kasutus toidab keha','väga soodne','Asi ise toetab sind – abi ja tugi tulevad väljastpoolt ning sa saad rohkem, kui pead andma.'],
-  tiCtl:['Keha valitseb kasutust','soodne','Sul on olukorra üle võim. Edu tuleb, kuid see nõuab sinu enda pingutust.'],
+  same:['Sama element','sujuv','Sina ja asi, mille kohta küsid, sobite kokku – asjad liiguvad loomulikult.'],
+  yongGen:['Kasutus toidab keha','toetav','Asi ise toetab sind – abi ja tugi tulevad väljastpoolt ning saad rohkem, kui pead andma.'],
+  tiCtl:['Keha valitseb kasutust','jõukohane','Sul on olukorra üle võim, kuid edu nõuab sinu enda pingutust.'],
   tiGen:['Keha toidab kasutust','kulutav','Annad asjale rohkem, kui tagasi saad – jõud, aeg või raha kuluvad. Mõtle, kas see on seda väärt.'],
-  yongCtl:['Kasutus valitseb keha','ebasoodne','Olukord surub sinu peale. Ole ettevaatlik, ära sunni asju ja hoia oma jõudu.']
+  yongCtl:['Kasutus valitseb keha','ettevaatust','Olukord surub praegu sinu peale. Ära sunni asju – hoia oma jõudu, jälgi ja oota paremat hetke.']
 };
 function tiYong(lines){
   const ch = lines.map((v,i)=>isChg(v)?i:-1).filter(i=>i>=0);
@@ -1069,7 +1080,7 @@ function tiYongHTML(r){
   return `<div class="guide tiyong"><strong>Keha ja kasutus</strong>
     <p>Keha (<span lang="zh-Hant">體</span>) – sina ja sinu olukord: ${tri(t.ti)}. Kasutus (<span lang="zh-Hant">用</span>) – asi, mille kohta küsid: ${tri(t.yong)}; selles trigrammis on muutuv joon.</p>
     <p><span class="rel">${name} – ${verdict}.</span> ${text}</p>
-    <small>Ploomiõie numeroloogia traditsiooniline lugemisviis viie elemendi järgi. Vt juhendi jaotist „Ploomiõie numeroloogia“.</small></div>`;
+    <small>See näitab vastuse tooni, mitte tulemust. Ploomiõie numeroloogia traditsiooniline lugemisviis viie elemendi järgi – vt juhendi jaotist „Ploomiõie numeroloogia“.</small></div>`;
 }
 /* 12 kuu heksagrammi (十二消息卦, Meng Xi, 1. saj eKr): jang kasvab talvisest pööripäevast, jin suvisest. Kuud Hiina kalendri järgi, kuupäevad päikeseaasta järgi ligikaudsed. */
 const XIAOXI = [[24,'子',11,'7. dets – 5. jaan','talvine pööripäev'],[19,'丑',12,'6. jaan – 3. veebr',''],[11,'寅',1,'4. veebr – 5. märts',''],[34,'卯',2,'6. märts – 4. apr','kevadine pööripäev'],[43,'辰',3,'5. apr – 5. mai',''],[1,'巳',4,'6. mai – 5. juuni',''],[44,'午',5,'6. juuni – 6. juuli','suvine pööripäev'],[33,'未',6,'7. juuli – 7. aug',''],[12,'申',7,'8. aug – 7. sept',''],[20,'酉',8,'8. sept – 7. okt','sügisene pööripäev'],[23,'戌',9,'8. okt – 6. nov',''],[2,'亥',10,'7. nov – 6. dets','']];
@@ -1225,6 +1236,24 @@ function slipHTML(lines){
     <p>Kõige vanematel ennustusluudel, pronksesemetel ja bambusliistakutel ei joonistatud heksagrammi jooni, vaid kirjutati iga joone kohta arv – täpselt nagu sinu heitmine andis arvud. Sinu lugemine oleks kirjas nii: ${lines.map(v=>`<span lang="zh-Hant">${ZHNUM[v]}</span> (${ZHNAME[v]}, ${v})`).join(' · ')}, alt üles.</p>
     <p class="hint">Uurijate arvates said paaritutest arvudest hiljem katkematud ja paarisarvudest katkendlikud jooned.${chg ? ' Punasega on siin märgitud muutuvad jooned (6 ja 9) – vanadel liistakutel seda värvi ei olnud.' : ''} Vaata ka juhendi jaotist „Arheoloogilised leiud“.</p></div></section>`;
 }
+const isYesNo = q => /^\s*kas\b/i.test(q||'');
+const firstSentence = t => { const m = String(t).match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(t); };
+/* Lugemise kokkuvõte: praegu (põhiheksagramm), võtmekoht (peamine muutuv joon) ja suund (seotud heksagramm). */
+function summaryHTML(r, p, rel, g){
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  let key;
+  if(!g.ch.length) key = 'Ükski joon ei muutu – olukord on praegu stabiilne. Loe põhiheksagrammi tervikuna.';
+  else if(g.ch.length===6 && p.n<=2) key = `Kõik kuus joont muutuvad – ${plainText(p.n,6) || 'vaata allpool klassikalist teksti.'}`;
+  else if(!g.key.length) key = g.ch.length===3 ? 'Kolm muutuvat joont – praegune olukord ja suund on võrdse kaaluga.' : 'Enamik jooni muutub – kõige rohkem kaalu on suunal.';
+  else key = g.key.map(i=>`<b>${i+1}. joon</b> – ${plainText(p.n,i) || POS[i][1]}`).join(' ');
+  let h = `<section class="summary" aria-label="Lugemise kokkuvõte"><h3>Lühidalt</h3>`
+    + row('Praegu', `<b>${p.n}. ${p.en}</b> – ${firstSentence(p.meaning)}`)
+    + row('Võtmekoht', key)
+    + (rel ? row('Suund', `<b>${rel.n}. ${rel.en}</b> – ${firstSentence(rel.meaning)} See on suund, mida saad oma valikutega mõjutada, mitte kindel lõpptulemus.`) : '');
+  if(isYesNo(r.q)) h += `<p class="note">Küsisid jah/ei-küsimuse. I Ching ei vasta „jah“ ega „ei“ – loe vastust kui kirjeldust sellest, milline on olukord ja mis hoiak aitab.</p>`;
+  return h + '</section>';
+}
+const plainText = (n,i) => Array.isArray(JOONED) && JOONED[n-1][i] ? esc(JOONED[n-1][i]) : '';
 function readingHTML(r){
   const p = BYBITS[primaryBits(r.lines)];
   const g = guidance(r.lines);
@@ -1237,8 +1266,9 @@ function readingHTML(r){
   let h = `<div class="reading-head"><div>${tag}
       <h2>${r.q ? '„'+esc(r.q)+'“' : (r.shared ? 'Keegi jagas sinuga lugemist' : 'Avatud küsimus')}</h2></div>
       <div class="meta">${meta}</div></div>`;
-  h += `<div class="pair${rel?'':' single'}">${cardHTML(p, 'Põhiheksagramm · praegu', r.lines, {lines:'details', hl:g.ch, openDetails:!g.ch.length})}${rel?`<div class="arrow" aria-hidden="true">→</div>${cardHTML(rel,'Seotud heksagramm · kuhu see viib', bitsToVals(rel.bits))}`:''}</div>`;
-  h += `<div class="guide"><strong>${g.title}</strong><p>${g.text}</p><small>Need on levinud lugemisreeglid; traditsioonid erinevad.</small></div>`;
+  h += summaryHTML(r, p, rel, g);
+  h += `<div class="pair${rel?'':' single'}">${cardHTML(p, 'Põhiheksagramm · praegu', r.lines, {lines:'details', hl:g.ch, openDetails:!g.ch.length})}${rel?`<div class="arrow" aria-hidden="true">→</div>${cardHTML(rel,'Seotud heksagramm · suund', bitsToVals(rel.bits))}`:''}</div>`;
+  h += `<div class="guide"><strong>${g.title}</strong><p>${g.text}</p><small>Need on levinud lugemisreeglid; traditsioonid erinevad.${rel ? ' Seotud heksagramm näitab suunda, mida saad mõjutada – mitte kindlat lõpptulemust.' : ''}</small></div>`;
   h += tiYongHTML(r);
   h += slipHTML(r.lines);
   if(g.ch.length){
@@ -1436,7 +1466,8 @@ async function castComputed(){
   tally.innerHTML = `Arvutatud ${time?'aja põhjal':'küsimusest'}: üleval ${TRI[r.up].sym} ${TRI[r.up].name}, all ${TRI[r.lo].sym} ${TRI[r.lo].name}, muutuv joon ${r.mv}.`;
   state.busy=false; renderBuilder();
 }
-qEl.addEventListener('input', ()=>{ if(state.method==='meihua') renderMeihua(); });
+const updateQHint = () => { $('#qHint').hidden = !isYesNo(qEl.value); };
+qEl.addEventListener('input', ()=>{ updateQHint(); if(state.method==='meihua') renderMeihua(); });
 setInterval(()=>{ if(computed(state.method) && !document.hidden) renderMeihua(); }, 30000);
 $('#tInput').addEventListener('change', e=>{ const v=e.target.value, d=v ? new Date(v) : null; state.at = d && !isNaN(d) ? d : null; renderMeihua(); });
 $('#tNow').addEventListener('click', ()=>{ state.at=null; renderMeihua(); });
@@ -1592,7 +1623,7 @@ function showSaved(r){
   state.current=r; state.lines=r.lines.slice();
   const a = r.method==='time' && r.at ? new Date(r.at) : null;
   state.at = a && !isNaN(a) && Math.abs(a-new Date(r.date)) >= 60000 ? a : null;
-  qEl.value=r.q||''; setMethod(METHODS.includes(r.method)?r.method:'coins');
+  qEl.value=r.q||''; updateQHint(); setMethod(METHODS.includes(r.method)?r.method:'coins');
   tally.innerHTML = `Salvestatud lugemine · jooned <b>${r.lines.join(' ')}</b>`;
   renderBuilder(); renderReadingArea();
 }

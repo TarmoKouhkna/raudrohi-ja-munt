@@ -255,11 +255,6 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .slip::after{bottom:10px}
 .slip span{position:relative;font-family:var(--f-han);font-weight:700;font-size:23px;line-height:1.22;color:#2A1D0E}
 .slip span.chg{color:#A8342A}
-.order-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.order-row .lab{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.order-row button{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
-.order-row button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.order-note{margin:0;font-size:13.5px;color:var(--muted);max-width:80ch;line-height:1.55}
 .old-name{margin:0;font-size:13px;color:var(--muted)}
 .old-name .h{font-family:var(--f-han);font-size:16px;color:var(--ink)}
 .tarot{font-size:13px;color:var(--muted)}
@@ -278,7 +273,15 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .ctarot li span{color:var(--muted)}
 .hexlink{border:0;background:none;padding:0;font:inherit;color:var(--jade);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
 @media (max-width: 560px){ .ctarot{grid-template-columns:minmax(0,1fr)} }
-.tile .o{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:-4px}
+.ogrid{margin:2px 0 6px}
+.ogrid svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.ogrid rect.b{fill:var(--ink)}
+.ogrid rect.pair{fill:var(--sunk)}
+.ogrid text{fill:var(--muted);font-family:var(--f-mono);font-size:13px;text-anchor:middle}
+.ogrid .rl{fill:var(--ink);font-family:var(--f-body);font-size:12px}
+.ogrid .rs{fill:var(--ink);font-size:20px;font-family:var(--f-body)}
+.ogrid .hexlink{cursor:pointer;text-decoration:none}
+.ogrid .hexlink:hover rect.b{fill:var(--bronze)}
 .changes{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
 .changes h3{font-size:20px;padding:16px 20px 6px}
 .chg-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:14px 20px;border-top:1px solid var(--rule)}
@@ -567,8 +570,6 @@ footer a{color:inherit}
         <input type="search" id="libSearch" placeholder="Otsi nime või numbri järgi" aria-label="Otsi heksagramme">
       </div>
       <div class="tri-filters" id="triFilter"></div>
-      <div class="order-row" role="group" aria-label="Heksagrammide järjekord" id="orderRow"><span class="lab">Järjekord</span><button type="button" data-o="kw">King Wen</button><button type="button" data-o="mwd">Mawangdui</button><button type="button" data-o="fx">Fu Xi (kahendarvud)</button></div>
-      <p class="order-note" id="orderNote"></p>
       <p class="lib-count" id="libCount" aria-live="polite"></p>
       <div class="grid64" id="grid64"></div>
     </section>
@@ -768,7 +769,7 @@ footer a{color:inherit}
           <p><strong>Viis elementi.</strong> Hilisemas, Han-aja traditsioonis on igal trigrammil ka üks viiest elemendist (<span lang="zh-Hant">五行</span>): Taevas ja Järv on metall, Tuli on tuli, Äike ja Tuul puu, Vesi vesi ning Mägi ja Maa maa. Elemendid toidavad üksteist ringis puu → tuli → maa → metall → vesi → puu ja kahjustavad üle ühe: puu → maa → vesi → tuli → metall → puu. Seda kasutab Ploomiõie numeroloogia vastuse lugemisel (vt „Keha ja kasutus“).</p>
           <p><strong>Kuidas trigrammid tekivad.</strong> „Muutuste raamatu“ kommentaar „Xici“ ütleb: „Muutustes on suur algus (<span lang="zh-Hant">太極</span>). See sünnitab kaks vormi (<span lang="zh-Hant">兩儀</span>), kaks vormi sünnitavad neli kujutist (<span lang="zh-Hant">四象</span>) ja neli kujutist kaheksa trigrammi (<span lang="zh-Hant">八卦</span>).“ Joonis näitab seda samm-sammult: igal astmel lisandub üles üks joon – kas jang (katkematu) või jin (katkendlik).</p>
           <figure class="tree"><div id="trigTree"></div><figcaption>Suurest algusest kaheksa trigrammini – joonis Shao Yongi ja Zhu Xi skeemi järgi</figcaption></figure>
-          <p>Neli kujutist kannavad samu nimesid nagu joonte väärtused: vana jang (9), noor jin (8), noor jang (7) ja vana jin (6). Neile vastavad ka aastaajad – nii, nagu trigrammid paiknevad varasema taeva ringis: Taevas on lõunas (suvi), Tuli idas (kevad), Vesi läänes (sügis) ja Maa põhjas (talv). Mõnes allikas on kevad ja sügis vahetuses, sest noore jangi nimi (<span lang="zh-Hant">少陽</span>) seostub kevadega. Alumises reas on trigrammid nn varasema taeva järjekorras – sellest tulevad Ploomiõie numeroloogia trigrammide numbrid 1–8. Sama põhimõte (jin 0, jang 1) on heksagrammide vaate Fu Xi järjekorra aluseks. Sellise joonise tegi tuntuks Songi aja filosoof Shao Yong ja hiljem Zhu Xi.</p>
+          <p>Neli kujutist kannavad samu nimesid nagu joonte väärtused: vana jang (9), noor jin (8), noor jang (7) ja vana jin (6). Neile vastavad ka aastaajad – nii, nagu trigrammid paiknevad varasema taeva ringis: Taevas on lõunas (suvi), Tuli idas (kevad), Vesi läänes (sügis) ja Maa põhjas (talv). Mõnes allikas on kevad ja sügis vahetuses, sest noore jangi nimi (<span lang="zh-Hant">少陽</span>) seostub kevadega. Alumises reas on trigrammid nn varasema taeva järjekorras – sellest tulevad Ploomiõie numeroloogia trigrammide numbrid 1–8. Sama põhimõte (jin 0, jang 1) on Fu Xi järjekorra aluseks (vt „Heksagrammide järjekorrad“). Sellise joonise tegi tuntuks Songi aja filosoof Shao Yong ja hiljem Zhu Xi.</p>
         </section>
 
         <section class="gsec">
@@ -776,6 +777,17 @@ footer a{color:inherit}
           <p>Han-aja õpetlane Meng Xi (<span lang="zh-Hant">孟喜</span>, 1. sajand eKr) seostas 12 heksagrammi aasta kuudega (<span lang="zh-Hant">十二消息卦</span>, „kasvu ja kahanemise heksagrammid“). Talvisest pööripäevast kasvab jang alt üles ühe joone kaupa, kuni 4. kuul on kõik jooned jang (1. Loov jõud). Suvisest pööripäevast hakkab samamoodi kasvama jin, kuni 10. kuul on kõik jooned jin (2. Vastuvõtlikkus). Siis algab ring uuesti.</p>
           <figure class="ring"><div id="xiaoxiRing"></div><figcaption>Talv all, suvi üleval – nagu Hiina joonistel, kus lõuna on üleval. Klõpsa heksagrammil, et see avada.</figcaption></figure>
           <p>Kuud on Hiina kalendri kuud ja kuupäevad on ligikaudsed (päikeseaasta järgi). Nende 12 heksagrammi kaardil on näha, millisele kuule need vastavad. Crowley taro Päikese kaardid (vt „Heksagrammid ja taro“) kasutavad samu heksagramme, kuid seovad need tähtkujudega teisiti kui Hiina kalender.</p>
+        </section>
+
+        <section class="gsec">
+          <h3>Heksagrammide järjekorrad</h3>
+          <p>Heksagrammid ja nende tähendused on igas järjekorras samad – ennustamisel on oluline ainult see, milline heksagramm sulle tuli. Järjekorrad näitavad, kuidas eri ajastud 64 heksagrammi korrastasid ja millisena nad maailma nägid. Joonistel on iga heksagrammi all tema tavapärane (King Wen'i) number; klõpsa heksagrammil, et see avada.</p>
+          <p><strong>King Wen</strong> – traditsiooniline järjekord, mida kasutavad „Muutuste raamat“, Legge tõlge ja see rakendus. Heksagrammid on paarides (joonisel taustaga): teine on enamasti esimese pea peale pööratud kuju või, kui see ei muuda midagi, selle vastand. Järjekord meenutab lugu, mis algab Loova jõu ja Vastuvõtlikkusega ning lõpeb heksagrammidega „Lõpule viidud“ ja „Veel lõpetamata“ – ring jääb lahti.</p>
+          <div class="ogrid" id="og-kw"></div>
+          <p><strong>Mawangdui</strong> – järjekord 1973. aastal leitud siidkäsikirjast (haud aastast 168 eKr). See on süsteemne nagu tabel: igas reas on üks ülemine trigramm – kõigepealt neli jang-trigrammi (Taevas, Mägi, Vesi, Äike – isa ja pojad), siis neli jin-trigrammi (Maa, Järv, Tuli, Tuul – ema ja tütred). Igas reas on esimesena kahekordne trigramm, seejärel ülejäänud alumised kindlas järjekorras. Paljude heksagrammide nimi on käsikirjas kirjutatud teise märgiga – see on näha iga heksagrammi kaardil.</p>
+          <div class="ogrid" id="og-mwd"></div>
+          <p><strong>Fu Xi</strong> – järjekord, mille järgi Songi aja filosoof Shao Yong (sama mõtleja, kellele omistatakse Ploomiõie numeroloogia) heksagrammid ringi ja ruutu paigutas. Kui jin on 0 ja jang 1 ning jooned loetakse alt üles, on see kahendloendus. Joonisel on read alumise ja veerud ülemise trigrammi järgi; loe ruute vasakult paremale ja ülevalt alla – Maast (0) Taevani (63). Gottfried Wilhelm Leibniz sai selle skeemi 1703. aastal Hiinas elanud jesuiidilt Joachim Bouvet'lt ja märkas, et see vastab tema leiutatud kahendsüsteemile.</p>
+          <div class="ogrid" id="og-fx"></div>
         </section>
 
         <section class="gsec">
@@ -795,7 +807,7 @@ footer a{color:inherit}
           <p>Joonte asemel on liistakutel arvud: jang-joon on märk <span lang="zh-Hant">一</span>, jin-joon numbrimärk, mida uurijad loevad kas kuueks või kaheksaks. Kuuest numbrist koosnevaid märke (<span lang="zh-Hant">數字卦</span>) leidub juba Shangi ja Zhou aja ennustusluudel ja pronksesemetel. Paljud uurijad arvavad, et ka tänapäeva katkendlik jin-joon on tekkinud sellisest numbrimärgist. Iga lugemise juures näed, kuidas sinu jooned oleksid kirjas arvudena vanal bambusliistakul.</p>
           <p><strong>Guodian (1993) – „Muutuste raamat“ filosoofiana.</strong> Samal aastal leiti Hubeist Guodiani hauast Chu riigi bambusliistakud umbes aastast 300 eKr. Kõige tuntumad on need Laozi „Daodejingi“ vanima versiooni poolest. I Chingi teksti seal pole, kuid ühes katkendis öeldakse, et Yi „ühendab taeva tee ja inimese tee“ (<span lang="zh-Hant">易，所以會天道人道也</span>). Seega peeti „Muutuste raamatut“ juba siis filosoofiliseks teoseks, mitte ainult ennustusvahendiks.</p>
           <p><strong>Shanghai muuseumi liistakud (1994) – vanim „Zhouyi“.</strong> 1994. aastal ostis Shanghai muuseum Hongkongi antiigiturult Chu riigi bambusliistakud, mis olid ilmselt röövitud mõnest Hubei või Hunani hauast. Nende hulgas on 58 liistakut „Zhouyiga“ – umbes kolmandik tekstist, kirja pandud umbes 300 eKr. See on vanim teadaolev I Chingi käsikiri. Tekst on suures osas sama, mida tõlkis Legge, kuigi paljud märgid on kirjutatud teisiti. Heksagrammi nime järel ja teksti lõpus on punased ja mustad märgid, mille tähendust pole senini kindlalt seletatud.</p>
-          <p>Varasematest leidudest on tuntuim Mawangdui siidkäsikiri (leitud 1973, haud aastast 168 eKr), kus heksagrammid on teises järjekorras ja juures on varem tundmata kommentaarid. Selle järjekorra saad valida heksagrammide vaates. Ka nimed on seal sageli teised: 32 heksagrammi nimi on kirjutatud teise, enamasti sarnase hääldusega märgiga, näiteks <span lang="zh-Hant">乾</span> (Taevas) asemel <span lang="zh-Hant">鍵</span> (riiv, võti) ja <span lang="zh-Hant">坤</span> (Maa) asemel <span lang="zh-Hant">川</span> (jõgi). Iga heksagrammi kaardil on näha tema nimi ja koht Mawangdui käsikirjas. Tsinghua ülikooli liistakud (2008) kirjeldavad Sõdivate riikide aja praktilist ennustusmeetodit.</p>
+          <p>Varasematest leidudest on tuntuim Mawangdui siidkäsikiri (leitud 1973, haud aastast 168 eKr), kus heksagrammid on teises järjekorras ja juures on varem tundmata kommentaarid. Seda järjekorda näitab jaotis „Heksagrammide järjekorrad“. Ka nimed on seal sageli teised: 32 heksagrammi nimi on kirjutatud teise, enamasti sarnase hääldusega märgiga, näiteks <span lang="zh-Hant">乾</span> (Taevas) asemel <span lang="zh-Hant">鍵</span> (riiv, võti) ja <span lang="zh-Hant">坤</span> (Maa) asemel <span lang="zh-Hant">川</span> (jõgi). Iga heksagrammi kaardil on näha tema nimi ja koht Mawangdui käsikirjas. Tsinghua ülikooli liistakud (2008) kirjeldavad Sõdivate riikide aja praktilist ennustusmeetodit.</p>
         </section>
 
         <section class="gsec">
@@ -1071,6 +1083,36 @@ function xiaoxiRingSVG(){
     h += `<g class="hexlink" data-n="${n}" role="button" tabindex="0" aria-label="${n}. ${HEX[n-1].en}, ${m}. kuu"><circle cx="${x}" cy="${y}" r="24" fill="var(--surface)" stroke="var(--rule)"/>${g}<text x="${lx}" y="${ly}">${n} <tspan class="br" lang="zh-Hant">${br}</tspan></text></g>`;
   });
   return `<svg viewBox="-20 -20 ${W+40} ${W+40}" role="img" aria-label="12 kuu heksagrammi aastaringis: talvisest pööripäevast kasvab jang, suvisest jin.">${h}</svg>`;
+}
+/* Heksagrammide järjekorrad juhendis: 8 × 8 joonis, igas ruudus heksagramm ja tema King Wen'i number.
+   King Wen – h.n; Mawangdui – read ülemise trigrammi järgi (MWD_UP), reas mwdPos järjekorras;
+   Fu Xi / Leibniz – read alumise, veerud ülemise trigrammi järgi kahendjärjekorras (jin 0, jang 1, alumine joon suurim koht): Maa 0 … Taevas 63. */
+const FX_TRI = ['kun','gen','kan','xun','zhen','li','dui','qian'];
+function orderRows(kind){
+  if(kind==='kw') return [...Array(8)].map((_,r)=>[...Array(8)].map((_,c)=>r*8+c+1));
+  if(kind==='mwd') return MWD_UP.map(u=>HEX.filter(h=>h.upper===u).sort((a,b)=>mwdPos(a)-mwdPos(b)).map(h=>h.n));
+  return FX_TRI.map(lo=>FX_TRI.map(up=>HEX.find(h=>h.lower===lo && h.upper===up).n));
+}
+function orderGridSVG(kind){
+  const rows = orderRows(kind), LW = kind==='kw' ? 0 : 58, TH = kind==='fx' ? 34 : 0, CW = 54, RH = 60;
+  const W = LW + 8*CW, H = TH + 8*RH;
+  let h='';
+  if(kind==='fx') FX_TRI.forEach((k,c)=>{ h += `<text class="rs" x="${LW+c*CW+CW/2}" y="24">${TRI[k].sym}</text>`; });
+  rows.forEach((row,r)=>{
+    const y0 = TH + r*RH;
+    if(kind==='mwd') h += `<text class="rs" x="20" y="${y0+30}">${TRI[MWD_UP[r]].sym}</text><text class="rl" x="20" y="${y0+48}">${TRI[MWD_UP[r]].name}</text>`;
+    if(kind==='fx') h += `<text class="rs" x="20" y="${y0+30}">${TRI[FX_TRI[r]].sym}</text><text class="rl" x="20" y="${y0+48}">${r*8}–${r*8+7}</text>`;
+    row.forEach((n,c)=>{
+      const x0 = LW + c*CW, cx = x0 + CW/2, bits = HEX[n-1].bits;
+      if(kind==='kw' && c%2===0) h += `<rect class="pair" x="${x0+2}" y="${y0+2}" width="${2*CW-4}" height="${RH-4}" rx="8"/>`;
+      let g='';
+      for(let k=0;k<6;k++){ const yy = y0 + 36 - k*5.5, yang = bits[k]==='1';
+        g += yang ? `<rect class="b" x="${cx-13}" y="${yy}" width="26" height="3.6" rx="1"/>` : `<rect class="b" x="${cx-13}" y="${yy}" width="11" height="3.6" rx="1"/><rect class="b" x="${cx+2}" y="${yy}" width="11" height="3.6" rx="1"/>`; }
+      h += `<g class="hexlink" data-n="${n}" role="button" tabindex="0" aria-label="${n}. ${HEX[n-1].en}"><rect x="${x0+4}" y="${y0+4}" width="${CW-8}" height="${RH-8}" fill="transparent"/>${g}<text x="${cx}" y="${y0+54}">${n}</text></g>`;
+    });
+  });
+  const label = {kw:'King Wen\'i järjekord', mwd:'Mawangdui järjekord ülemise trigrammi järgi', fx:'Fu Xi kahendjärjekord, read alumise ja veerud ülemise trigrammi järgi'}[kind];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${h}</svg>`;
 }
 /* Aleister Crowley, „The Book of Thoth“ (1944): heksagrammid 16 õukonnakaardil ja viiel Päikese dekaani kaardil.
    Elemendid on trigrammid: tuli ☳ Äike, vesi ☱ Järv, õhk ☴ Tuul, maa ☶ Mägi. Kaardi tase (Rüütel = tuli, Kuninganna = vesi,
@@ -1542,22 +1584,6 @@ function showSaved(r){
 
 /* ---------- heksagrammide kogu ---------- */
 let triUp=null, triLo=null;
-/* Heksagrammide järjekorrad. King Wen – traditsiooniline (h.n). Mawangdui siidkäsikiri (168 eKr): rühmad ülemise trigrammi järgi
-   (Taevas, Mägi, Vesi, Äike, Maa, Järv, Tuli, Tuul), igas rühmas esmalt kahekordne trigramm, siis alumised järjekorras
-   Taevas, Maa, Mägi, Järv, Vesi, Tuli, Äike, Tuul. Fu Xi / Leibniz: jin = 0, jang = 1, alumine joon on suurim koht – Maa 0 … Taevas 63. */
-const ORDERS = {
-  kw:  {key:h=>h.n, label:h=>'',
-        note:'<b>King Wen</b> – traditsiooniline järjekord, mida kasutavad „Muutuste raamat“ ja Legge tõlge. Heksagrammid on paarides: teine on enamasti esimese pea peale pööratud kuju või, kui see ei muuda midagi, selle vastand.'},
-  mwd: {key:h=>mwdPos(h), label:h=>`Mawangdui ${mwdPos(h)}.${MWD_NAME[h.n] ? ' '+MWD_NAME[h.n] : ''}`,
-        note:'<b>Mawangdui</b> – järjekord 1973. aastal leitud siidkäsikirjast (haud aastast 168 eKr). Heksagrammid on rühmitatud ülemise trigrammi järgi: kõigepealt neli jang-trigrammi (Taevas, Mägi, Vesi, Äike – isa ja pojad), siis neli jin-trigrammi (Maa, Järv, Tuli, Tuul – ema ja tütred). Igas rühmas on esimene kahekordne trigramm, seejärel ülejäänud alumised kindlas järjekorras. Erinevalt King Wen\'i järjekorrast on see täiesti süsteemne. 32 heksagrammi nimi on käsikirjas kirjutatud teise märgiga, enamasti sarnase hääldusega (nt <span lang="zh-Hant">乾</span> asemel <span lang="zh-Hant">鍵</span>) – need on kaardil näha. Nimed on Edward Shaughnessy tõlke järgi.'},
-  fx:  {key:h=>parseInt(h.bits,2), label:h=>`${h.bits} = ${parseInt(h.bits,2)}`,
-        note:'<b>Fu Xi</b> – järjekord, mille järgi Shao Yong (11. sajand, sama mõtleja, kellele omistatakse Ploomiõie numeroloogia) heksagrammid ringi ja ruutu paigutas. Kui jin on 0 ja jang 1 ning jooned loetakse alt üles, on see kahendloendus Maast (0) Taevani (63). Gottfried Wilhelm Leibniz sai selle skeemi 1703. aastal Hiinas elanud jesuiidilt Joachim Bouvet\'lt ja märkas, et see vastab tema leiutatud kahendsüsteemile.'}
-};
-let libOrder = (()=>{ try{ const o=localStorage.getItem('yc-order'); return ORDERS[o] ? o : 'kw'; }catch(e){ return 'kw'; } })();
-function renderOrder(){
-  document.querySelectorAll('#orderRow button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.o===libOrder));
-  $('#orderNote').innerHTML = ORDERS[libOrder].note;
-}
 function renderTriFilter(){
   const f=$('#triFilter');
   const row = (pos, label, sel) => `<div class="tri-filter" role="group" aria-label="${label} trigramm"><span class="lab" aria-hidden="true">${pos==='up'?'Üleval':'All'}</span>`
@@ -1575,10 +1601,9 @@ function renderLibrary(){
     if(triQ) return h.upper===triQ || h.lower===triQ;
     return String(h.n)===q || norm(h.en).includes(q) || norm(h.py).includes(q) || h.zh.includes(q) || (MWD_NAME[h.n]||'').includes(q) || h.kw.some(k=>norm(k).includes(q)) || norm(TRI[h.upper].name)===q || norm(TRI[h.lower].name)===q;
   });
-  const O = ORDERS[libOrder]; list.sort((a,b)=>O.key(a)-O.key(b));
   $('#grid64').innerHTML = list.length ? list.map(h=>`<button type="button" class="tile" data-n="${h.n}" aria-label="${h.n}. ${h.en}">
       <div class="t1">${hexHTML(bitsToVals(h.bits),'sm')}<span class="n">${String(h.n).padStart(2,'0')}</span></div>
-      <span class="z" lang="zh-Hant">${h.zh}</span><span class="e">${h.en}</span>${O.label(h) ? `<span class="o">${O.label(h)}</span>` : ''}</button>`).join('')
+      <span class="z" lang="zh-Hant">${h.zh}</span><span class="e">${h.en}</span></button>`).join('')
     : '<p class="empty-note">Ükski heksagramm ei vasta otsingule.</p>';
   const parts=[]; if(triUp) parts.push(`üleval <b>${TRI[triUp].sym} ${TRI[triUp].name}</b>`); if(triLo) parts.push(`all <b>${TRI[triLo].sym} ${TRI[triLo].name}</b>`);
   const cnt = list.length===1 ? '1 heksagramm' : `${list.length} heksagrammi`;
@@ -1722,6 +1747,7 @@ function renderGuide(){
   $('#crowleyList').innerHTML = crowleyGuideHTML();
   $('#trigList').innerHTML = Object.entries(TRI).map(([k,t])=>`<div><span class="s" aria-hidden="true">${t.sym}</span><span><b>${t.name}</b><small>${t.attr}</small><span class="sg">${SHUOGUA[k][0]} · ${SHUOGUA[k][1]} · ${SHUOGUA[k][2]}</span><span class="sg">element: <b>${WUXING[k]}</b> <span lang="zh-Hant">${WX_ZH[WUXING[k]]}</span></span></span></div>`).join('');
   $('#xiaoxiRing').innerHTML = xiaoxiRingSVG();
+  ['kw','mwd','fx'].forEach(k=>{ $('#og-'+k).innerHTML = orderGridSVG(k); });
 }
 
 /* ---------- vaated ---------- */
@@ -1746,7 +1772,6 @@ $('#mMeihua').addEventListener('click', ()=>{ if(!state.busy) setMethod('meihua'
 $('#mTime').addEventListener('click', ()=>{ if(!state.busy) setMethod('time'); });
 document.querySelectorAll('.manual button').forEach(b=>b.addEventListener('click', ()=>{ if(state.busy) return; startIfComplete(); addLine(+b.dataset.v); renderBuilder(); }));
 $('#libSearch').addEventListener('input', renderLibrary);
-$('#orderRow').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; libOrder=b.dataset.o; try{ localStorage.setItem('yc-order', libOrder); }catch(err){} renderOrder(); renderLibrary(); });
 $('#triFilter').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t||null; if(b.dataset.pos==='up') triUp=t; else triLo=t; renderTriFilter(); renderLibrary(); const nb=$(`#triFilter button[data-pos="${b.dataset.pos}"][data-t="${b.dataset.t}"]`); if(nb) nb.focus(); });
 $('#grid64').addEventListener('click', e=>{ const t=e.target.closest('.tile'); if(t) openHex(+t.dataset.n); });
 $('#view-juhend').addEventListener('click', e=>{ const b=e.target.closest('.hexlink'); if(b) openHex(+b.dataset.n); });
@@ -1781,7 +1806,7 @@ function afterClassic(){
 }
 
 setMethod('yarrow');
-buildStalks(); renderBuilder(); renderReadingArea(); renderTriFilter(); renderOrder(); renderLibrary(); renderJournal(); renderGuide(); route();
+buildStalks(); renderBuilder(); renderReadingArea(); renderTriFilter(); renderLibrary(); renderJournal(); renderGuide(); route();
 loadClassic(classicLang);
 if('serviceWorker' in navigator && canCopyUrl && location.protocol!=='file:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 })();

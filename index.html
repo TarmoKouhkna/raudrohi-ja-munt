@@ -262,6 +262,14 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .order-note{margin:0;font-size:13.5px;color:var(--muted);max-width:80ch;line-height:1.55}
 .old-name{margin:0;font-size:13px;color:var(--muted)}
 .old-name .h{font-family:var(--f-han);font-size:16px;color:var(--ink)}
+.ctarot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ctarot > div{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.ctarot h4{margin:0 0 6px;font-size:13px;font-weight:600}
+.ctarot h4 small{color:var(--muted);font-weight:400}
+.gsec .ctarot ul{list-style:none;padding:0;margin:0;max-width:none;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.ctarot li span{color:var(--muted)}
+.hexlink{border:0;background:none;padding:0;font:inherit;color:var(--jade);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+@media (max-width: 560px){ .ctarot{grid-template-columns:minmax(0,1fr)} }
 .tile .o{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:-4px}
 .changes{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
 .changes h3{font-size:20px;padding:16px 20px 6px}
@@ -761,6 +769,15 @@ footer a{color:inherit}
         </section>
 
         <section class="gsec">
+          <h3>Heksagrammid ja taro</h3>
+          <p>Taro ja I Ching on ajalooliselt eri traditsioonid: taro on 15. sajandi Euroopa mängukaart, mida hakati ennustamiseks kasutama 18. sajandil. Neid hakati omavahel siduma alles 20. sajandi lääne okultismis ja ühtset vastavustabelit ei ole – heksagramme on 64, taro kaarte 78.</p>
+          <p>Kõige põhjalikuma süsteemi esitas Aleister Crowley raamatus „The Book of Thoth“ (1944), mis kirjeldab tema Thothi taro pakki. Crowley seob neli elementi nelja trigrammiga: tuli on ☳ Äike, vesi ☱ Järv, õhk ☴ Tuul ja maa ☶ Mägi. Igal õukonnakaardil on kaks elementi – näiteks Keppide kuninganna on „tule veeline osa“. Kaardi tase (rüütel – tuli, kuninganna – vesi, prints – õhk, printsess – maa) annab ülemise trigrammi ja mast alumise: Keppide kuninganna on Järv Äikese kohal ehk 17. Järgimine.</p>
+          <div class="ctarot" id="crowleyList"></div>
+          <p>Viie numbrikaardi juures, mille tähtkujudekaani valitseb Päike, kasutab Crowley Hiina kuude heksagramme – iga kuu on seotud ühe heksagrammiga. Teistele kaartidele Crowley heksagramme ei anna. Rakenduses on Crowley kaart nende 21 heksagrammi kaardil näha.</p>
+          <p>Teised autorid seovad taro ja I Chingi teisiti – näiteks Benebell Wen annab igale kaardile trigrammi ja heksagramm tekib kahest kaardist. Need on tõlgendused, mitte osa Hiina traditsioonist.</p>
+        </section>
+
+        <section class="gsec">
           <h3>Hea teada</h3>
           <p>I Ching on mõtisklemise vahend, mitte nõuanne. Tervise, raha, õiguse ja muude tõsiste otsuste puhul pea nõu asjatundjaga.</p>
           <p>Heksagrammide selgitused ja joonte seletused on tänapäevased tõlgendused. Klassikaline tekst on eestindatud James Legge 1882. aasta ingliskeelse tõlke järgi (mitte otse hiina keelest); sulgudes olevad sõnad on Legge enda lisatud selgitused.</p>
@@ -952,6 +969,32 @@ function oldNameHTML(h){
   const n = MWD_NAME[h.n];
   return `<p class="old-name">Mawangdui siidkäsikirjas (168 eKr): ${n ? `<span class="h" lang="zh-Hant">${n}</span>` : 'sama nimi'}, järjekorras ${mwdPos(h)}.</p>`;
 }
+/* Aleister Crowley, „The Book of Thoth“ (1944): heksagrammid 16 õukonnakaardil ja viiel Päikese dekaani kaardil.
+   Elemendid on trigrammid: tuli ☳ Äike, vesi ☱ Järv, õhk ☴ Tuul, maa ☶ Mägi. Kaardi tase (Rüütel = tuli, Kuninganna = vesi,
+   Prints = õhk, Printsess = maa) on ülemine trigramm, mast (Keppide = tuli, Karikate = vesi, Mõõkade = õhk, Ketaste = maa) alumine –
+   „tule veeline osa“ = Keppide kuninganna = Järv Äikese kohal = 17. Reegel on kontrollitud Crowley tekstiga (16/16). */
+const C_EL = ['zhen','dui','xun','gen'];
+const C_RANK = [['rüütel','Knight','tuline'],['kuninganna','Queen','veeline'],['prints','Prince','õhuline'],['printsess','Princess','maine']];
+const C_SUIT = [['Keppide','Wands','tule','tuli'],['Karikate','Cups','vee','vesi'],['Mõõkade','Swords','õhu','õhk'],['Ketaste','Disks','maa','maa']];
+const C_SUN = {11:['Keppide kolm','Three of Wands','Päike Jääras'],20:['Karikate kuus','Six of Cups','Päike Skorpionis'],43:['Mõõkade kümme','Ten of Swords','Päike Kaksikutes'],2:['Ketaste neli','Four of Disks','Päike Kaljukitses'],33:['Ketaste kaheksa','Eight of Disks','Päike Neitsis']};
+const CROWLEY = (()=>{ const m={};
+  C_SUIT.forEach((su,si)=>C_RANK.forEach((ra,ri)=>{ const h=HEX.find(x=>x.upper===C_EL[ri] && x.lower===C_EL[si]);
+    m[h.n]=[`${su[0]} ${ra[0]}`, `${ra[1]} of ${su[1]}`, `${su[2]} ${ra[2]} osa`]; }));
+  for(const [n,v] of Object.entries(C_SUN)) m[n]=v;
+  return m; })();
+function crowleyHTML(h){
+  const c=CROWLEY[h.n]; if(!c) return '';
+  return `<p class="old-name">Crowley Thothi tarot: <b>${c[0]}</b> (${c[1]}) – ${c[2]}.</p>`;
+}
+function crowleyGuideHTML(){
+  return C_SUIT.map((su,si)=>`<div><h4>${su[0][0]+su[0].slice(1)} <small>(${su[1]} · ${su[3]} ${TRI[C_EL[si]].sym})</small></h4><ul>`
+    + C_RANK.map((ra,ri)=>{ const h=HEX.find(x=>x.upper===C_EL[ri] && x.lower===C_EL[si]);
+        return `<li>${ra[0][0].toUpperCase()+ra[0].slice(1)} <span>(${ra[1]})</span> – <button type="button" class="hexlink" data-n="${h.n}">${h.n}. ${h.en}</button></li>`; }).join('')
+    + '</ul></div>').join('')
+    + `<div style="grid-column:1/-1"><h4>Päikese kaardid <small>(Hiina kuude heksagrammid)</small></h4><ul>`
+    + Object.entries(C_SUN).map(([n,c])=>`<li>${c[0]} <span>(${c[1]}, ${c[2]})</span> – <button type="button" class="hexlink" data-n="${n}">${n}. ${HEX[n-1].en}</button></li>`).join('')
+    + '</ul></div>';
+}
 function cardHTML(h, role, vals, opts){
   opts = opts || {};
   const up=TRI[h.upper], lo=TRI[h.lower], L=legge(h.n);
@@ -969,6 +1012,7 @@ function cardHTML(h, role, vals, opts){
     <div class="legge"><div class="src-row"><span class="src">Otsus · ${srcTag()}</span>${toggleBtn()}</div>${classic(L&&L.j)}</div>
     <div class="legge"><div class="src-row"><span class="src">Pilt · ${srcTag()}</span></div>${classic(L&&L.x)}</div>
     ${oldNameHTML(h)}
+    ${crowleyHTML(h)}
     ${lines}
   </article>`;
 }
@@ -1545,6 +1589,7 @@ function renderGuide(){
     .map(([v,sum,name,desc])=>`${hexLine(v)}<span><b>${v} · ${name}</b> <span class="sum">(${sum})</span><br>${desc}</span>`).join('');
   $('#shichen').innerHTML = SHICHEN.map((c,i)=>{ const a=(23+2*i)%24, e=(a+2)%24; return `<div><span class="c" lang="zh-Hant">${c}</span><b>${i+1} · ${ANIMALS[i]}</b><span>kell ${a}–${e}</span></div>`; }).join('');
   $('#trigTree').innerHTML = trigTreeSVG();
+  $('#crowleyList').innerHTML = crowleyGuideHTML();
   $('#trigList').innerHTML = Object.values(TRI).map(t=>`<div><span class="s" aria-hidden="true">${t.sym}</span><span><b>${t.name}</b><small>${t.attr}</small></span></div>`).join('');
 }
 
@@ -1573,6 +1618,7 @@ $('#libSearch').addEventListener('input', renderLibrary);
 $('#orderRow').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; libOrder=b.dataset.o; try{ localStorage.setItem('yc-order', libOrder); }catch(err){} renderOrder(); renderLibrary(); });
 $('#triFilter').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t||null; if(b.dataset.pos==='up') triUp=t; else triLo=t; renderTriFilter(); renderLibrary(); const nb=$(`#triFilter button[data-pos="${b.dataset.pos}"][data-t="${b.dataset.t}"]`); if(nb) nb.focus(); });
 $('#grid64').addEventListener('click', e=>{ const t=e.target.closest('.tile'); if(t) openHex(+t.dataset.n); });
+$('#view-juhend').addEventListener('click', e=>{ const b=e.target.closest('.hexlink'); if(b) openHex(+b.dataset.n); });
 $('#dlg').addEventListener('click', e=>{ const d=$('#dlg'); if(e.target===d || e.target.id==='dlgClose'){ try{ d.close(); }catch(_){ d.removeAttribute('open'); } } });
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-classic-toggle]'); if(!b) return;

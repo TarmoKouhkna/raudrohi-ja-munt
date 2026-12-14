@@ -333,6 +333,13 @@ dialog .card{max-height:85vh;overflow:auto}
 /* juhend */
 .guide-page{display:flex;flex-direction:column;gap:18px;max-width:800px;width:100%;margin:0 auto}
 .guide-page h2{font-size:34px}
+.toc{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px}
+.toc h4{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.toc a,.to-toc{color:var(--jade);text-decoration:none;font-size:14px}
+.toc a:hover,.to-toc:hover{text-decoration:underline;text-underline-offset:2px}
+.to-toc{align-self:flex-end;font-size:12.5px}
+@media (max-width: 640px){ .toc{grid-template-columns:minmax(0,1fr);gap:12px} }
 .guide-page .lead{font-size:17px;margin:0;max-width:62ch}
 .gsec{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .gsec h3{font-size:24px}
@@ -605,6 +612,7 @@ footer a{color:inherit}
       <div class="guide-page">
         <h2>Kuidas I Chingi kasutada</h2>
         <p class="lead">I Ching ehk Muutuste raamat on umbes 3000 aastat vana Hiina tarkuseraamat. Seda on sajandeid kasutatud olukordade üle järelemõtlemiseks: esitad küsimuse, heidad raudrohuvarsi või münte ja saad ühe 64 heksagrammist – kuuest joonest koosneva märgi, mis kirjeldab sinu olukorda ja seda, kuhu see võib liikuda.</p>
+        <nav class="toc" id="guideToc" aria-label="Juhendi sisukord"></nav>
 
         <section class="gsec">
           <h3>1. Sõnasta küsimus</h3>
@@ -634,6 +642,13 @@ footer a{color:inherit}
             <li><strong>Klassikaline tekst</strong> on iidne ja kujundlik. Sellel on kolm osa: <em>otsus</em> annab heksagrammi üldise tähenduse, <em>pilt</em> seob kaks trigrammi looduspildiks ja ütleb, mida õilis inimene sellest õpib, ning <em>jooned</em> räägivad iga joone kohta eraldi. Loe seda pärast tänapäevast seletust ja vaata, mis sinu olukorda kõnetab.</li>
           </ol>
           <p>Kui ükski joon ei muutu, on olukord praegu stabiilne ja vastuseks on põhiheksagramm tervikuna.</p>
+          <p>Heksagrammi kaardil on klassikalise teksti all hallis kirjas veel paar rida – need on lisateave, mitte osa vastusest:</p>
+          <ul>
+            <li><strong>Mawangdui siidkäsikirjas</strong> – heksagrammi nimi ja koht 2000 aastat vanas käsikirjas (vt „Arheoloogilised leiud“ ja „Heksagrammide järjekorrad“).</li>
+            <li><strong>Hiina aastaringis</strong> – 12 heksagrammil kuu ja aastaaeg, millega see on seotud (vt „Aastaring: 12 kuu heksagrammi“).</li>
+            <li><strong>Crowley Thothi tarot</strong> – 21 heksagrammil Crowley taro kaart; „loe tähendust“ avab kaardi kirjelduse (vt „Heksagrammid ja taro“).</li>
+          </ul>
+          <p>Lugemise juures on ka bambusliistak, millel on sinu jooned arvudena, nagu neid kirjutati vanadel liistakutel. „Küsimusest“ ja „Aja põhjal“ lugemistel on lisaks kast <strong>„Keha ja kasutus“</strong>, mis loeb vastust Ploomiõie numeroloogia viisil viie elemendi järgi.</p>
         </section>
 
         <section class="gsec">
@@ -730,7 +745,7 @@ footer a{color:inherit}
         <section class="gsec">
           <h3>Küsimusest</h3>
           <p>Ploomiõie traditsioonis võib heksagrammi arvutada ka kirjutatud sõnadest: loetakse küsimuse hiina kirjamärkide kriipse. Esimese poole kriipsud annavad ülemise trigrammi, teise poole kriipsud alumise. Eesti keeles ei ole kirjamärke ega kriipse, seepärast on rakenduses kirjamärgi asemel sõna ja kriipsude asemel tähed. Tähtede lugemine on selle rakenduse kohandus eesti keelele, mitte klassikaline meetod.</p>
-          <p><strong>Rakenduses.</strong> Vali „Küsimusest“ ja kirjuta küsimus. Arvutus ilmub kohe küsimuse alla ja muutub kirjutamise ajal. Vajuta „Arvuta heksagramm“. Sama küsimus annab samal kahetunnisel ajal sama vastuse, kuid sõnastuse muutmine muudab ka tulemust. Seepärast mõtle küsimus enne läbi ja ära kohenda seda pärast, kuni tulemus meeldib.</p>
+          <p><strong>Rakenduses.</strong> Vali „Küsimusest“ ja kirjuta küsimus. Arvutus ilmub kohe küsimuse alla ja muutub kirjutamise ajal. Vajuta „Arvuta heksagramm“. Sama küsimus annab samal kahetunnisel ajal sama vastuse, kuid sõnastuse muutmine muudab ka tulemust. Seepärast mõtle küsimus enne läbi ja ära kohenda seda pärast, kuni tulemus meeldib. Tulemuse juures on kast „Keha ja kasutus“, mis näitab, kas vastus on viie elemendi järgi soodne (vt „Ploomiõie numeroloogia“).</p>
           <p><strong>Käsitsi.</strong> Vaja on paberit ja pliiatsit.</p>
           <ol>
             <li>Kirjuta küsimus üles ja jaga sõnad kaheks pooleks. Kui sõnu on paaritu arv, saab esimene pool ühe sõna vähem. Kui küsimus on üksainus sõna, jaga pooleks selle tähed.</li>
@@ -747,7 +762,7 @@ footer a{color:inherit}
         <section class="gsec">
           <h3>Aja põhjal</h3>
           <p>See on Ploomiõie numeroloogia klassikaline põhivariant. Arvud võetakse Hiina kalendrist: kuukalendri aasta, kuu ja päev ning kahetunnine aeg. Kuukalendri kuu ja päev ei lange tavakalendriga kokku: kuu algab noorkuuga ja mõnel aastal on 13 kuud. Näiteks 27. november 2026 on kuukalendri 10. kuu 19. päev.</p>
-          <p><strong>Rakenduses.</strong> Vali „Aja põhjal“. Ajaväljas on praegune aeg ja arvutus uueneb ise. Kuukalendri kuupäeva arvutab rakendus sinu seadme kuupäeva järgi (aastad 1900–2100) ja näitab kogu arvutuse lahti. Kui tahad arvutada mõne muu hetke järgi, vali see ajaväljas; nupp „Praegu“ viib tagasi praeguse aja juurde. Vajuta „Arvuta heksagramm“. Valitud hetk salvestub koos lugemisega päevikusse.</p>
+          <p><strong>Rakenduses.</strong> Vali „Aja põhjal“. Ajaväljas on praegune aeg ja arvutus uueneb ise. Kuukalendri kuupäeva arvutab rakendus sinu seadme kuupäeva järgi (aastad 1900–2100) ja näitab kogu arvutuse lahti. Kui tahad arvutada mõne muu hetke järgi, vali see ajaväljas; nupp „Praegu“ viib tagasi praeguse aja juurde. Vajuta „Arvuta heksagramm“. Valitud hetk salvestub koos lugemisega päevikusse. Tulemuse juures on kast „Keha ja kasutus“, mis näitab, kas vastus on viie elemendi järgi soodne (vt „Ploomiõie numeroloogia“).</p>
           <p><strong>Käsitsi.</strong></p>
           <ol>
             <li><strong>Aasta (A):</strong> kuukalendri aasta looma number eelmise jaotise tabelist (rott 1 … siga 12). 2026 on hobuse aasta = 7. Hiina uusaasta on jaanuari lõpus või veebruaris, nii et aasta alguses kehtib kuukalendris veel eelmine aasta.</li>
@@ -1739,6 +1754,22 @@ function trigTreeSVG(){
     h+=ln(x4(i>>1),249,x,286)+`<text x="${x}" y="304">${t.name}</text>`+stack(x,340,42,t.bits)+`<text class="num" x="${x}" y="372">${i+1}</text>`; });
   return `<svg viewBox="0 0 ${W} 380" role="img" aria-label="Suur algus jaguneb jangiks ja jiniks, need neljaks kujutiseks (vana jang – suvi, noor jin – kevad, noor jang – sügis, vana jin – talv) ja need kaheksaks trigrammiks: 1 Taevas, 2 Järv, 3 Tuli, 4 Äike, 5 Tuul, 6 Vesi, 7 Mägi, 8 Maa.">${h}</svg>`;
 }
+/* Juhendi sisukord: jaotistele id-d, rühmad esimese pealkirja järgi. Lingid kerivad, aadressi # ei muuda (vaated käivad selle järgi). */
+const TOC_GROUPS = [['1. Sõnasta küsimus','Alustamine'],['Raudrohuvarred','Heitmisviisid'],['Trigrammid','Taust ja ajalugu']];
+function buildGuideToc(){
+  const secs=[...document.querySelectorAll('#view-juhend .gsec')];
+  let html='', open=false;
+  secs.forEach((sec,i)=>{
+    const h=sec.querySelector('h3'); if(!h) return;
+    sec.id = 'jaotis-'+(i+1);
+    const g = TOC_GROUPS.find(x=>x[0]===h.textContent.trim());
+    if(g){ if(open) html+='</ul></div>'; html+=`<div><h4>${g[1]}</h4><ul>`; open=true; }
+    html += `<li><a href="#juhend" data-sec="${sec.id}">${h.textContent.trim()}</a></li>`;
+    if(!sec.querySelector('.to-toc')) sec.insertAdjacentHTML('beforeend','<a href="#juhend" class="to-toc" data-sec="guideToc">↑ Sisukorda</a>');
+  });
+  if(open) html+='</ul></div>';
+  $('#guideToc').innerHTML = html;
+}
 function renderGuide(){
   $('#vtable').innerHTML = [[6,'müntidega kolm kirja','muutuv jin','katkendlik joon, mis muutub katkematuks'],[7,'müntidega üks kull, kaks kirja','noor jang','katkematu joon'],[8,'müntidega kaks kulli, üks kiri','noor jin','katkendlik joon'],[9,'müntidega kolm kulli','muutuv jang','katkematu joon, mis muutub katkendlikuks']]
     .map(([v,sum,name,desc])=>`${hexLine(v)}<span><b>${v} · ${name}</b> <span class="sum">(${sum})</span><br>${desc}</span>`).join('');
@@ -1748,6 +1779,7 @@ function renderGuide(){
   $('#trigList').innerHTML = Object.entries(TRI).map(([k,t])=>`<div><span class="s" aria-hidden="true">${t.sym}</span><span><b>${t.name}</b><small>${t.attr}</small><span class="sg">${SHUOGUA[k][0]} · ${SHUOGUA[k][1]} · ${SHUOGUA[k][2]}</span><span class="sg">element: <b>${WUXING[k]}</b> <span lang="zh-Hant">${WX_ZH[WUXING[k]]}</span></span></span></div>`).join('');
   $('#xiaoxiRing').innerHTML = xiaoxiRingSVG();
   ['kw','mwd','fx'].forEach(k=>{ $('#og-'+k).innerHTML = orderGridSVG(k); });
+  buildGuideToc();
 }
 
 /* ---------- vaated ---------- */
@@ -1774,7 +1806,10 @@ document.querySelectorAll('.manual button').forEach(b=>b.addEventListener('click
 $('#libSearch').addEventListener('input', renderLibrary);
 $('#triFilter').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t||null; if(b.dataset.pos==='up') triUp=t; else triLo=t; renderTriFilter(); renderLibrary(); const nb=$(`#triFilter button[data-pos="${b.dataset.pos}"][data-t="${b.dataset.t}"]`); if(nb) nb.focus(); });
 $('#grid64').addEventListener('click', e=>{ const t=e.target.closest('.tile'); if(t) openHex(+t.dataset.n); });
-$('#view-juhend').addEventListener('click', e=>{ const b=e.target.closest('.hexlink'); if(b) openHex(+b.dataset.n); });
+$('#view-juhend').addEventListener('click', e=>{
+  const t=e.target.closest('[data-sec]');
+  if(t){ e.preventDefault(); const el=document.getElementById(t.dataset.sec); if(el){ el.scrollIntoView({block:'start'}); const h=el.querySelector('h3')||el; h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } return; }
+  const b=e.target.closest('.hexlink'); if(b) openHex(+b.dataset.n); });
 $('#view-juhend').addEventListener('keydown', e=>{ const b=e.target.closest && e.target.closest('g.hexlink'); if(b && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openHex(+b.dataset.n); } });
 $('#dlg').addEventListener('click', e=>{ const d=$('#dlg'); if(e.target===d || e.target.id==='dlgClose'){ try{ d.close(); }catch(_){ d.removeAttribute('open'); } } });
 document.addEventListener('click', e=>{

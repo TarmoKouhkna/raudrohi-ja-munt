@@ -348,6 +348,20 @@ dialog .card{max-height:85vh;overflow:auto}
 .trig .s{font-size:28px;line-height:1}
 .trig b{display:block;font-weight:600}
 .trig small{color:var(--muted)}
+.trig .sg{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.trig .sg b{display:inline;font-weight:600;color:var(--ink)}
+.tiyong .rel{font-weight:600}
+.ring{margin:4px 0 0}
+.ring svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ring rect{fill:var(--ink)}
+.ring .rc{fill:none;stroke:var(--rule);stroke-width:1.5}
+.ring text{fill:var(--ink);font-family:var(--f-body);font-size:13px;text-anchor:middle}
+.ring .br{font-family:var(--f-han);font-size:14px;fill:var(--muted)}
+.ring .ssn{fill:var(--jade);font-style:italic;font-size:14px}
+.ring .hexlink{cursor:pointer;text-decoration:none}
+.ring .hexlink text{text-decoration:none}
+.ring .hexlink:hover rect{fill:var(--bronze)}
+.ring figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
 .tree{margin:6px 0 0}
 .tree svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
 .tree rect{fill:var(--ink)}
@@ -700,6 +714,15 @@ footer a{color:inherit}
           <p>Arv jagatakse 8-ga ja jääk määrab trigrammi nn varasema taeva järjekorras: 1 ☰ Taevas, 2 ☱ Järv, 3 ☲ Tuli, 4 ☳ Äike, 5 ☴ Tuul, 6 ☵ Vesi, 7 ☶ Mägi, 8 (ehk jääk 0) ☷ Maa. Muutuv joon leitakse 6-ga jagamise jäägist (jääk 0 tähendab kuuendat joont) ja muutuv joon on alati üks.</p>
           <p>Mõlemas viisis on vaja Hiina kahetunnise aja (<span lang="zh-Hant">時辰</span>) numbrit. Ööpäev on jagatud 12 osaks, millest igaüks kannab looma nime ja numbrit 1–12. Sama tabeli järgi leiad ka aasta numbri – aastad on samade loomade nimega:</p>
           <div class="shichen" id="shichen"></div>
+          <p><strong>Keha ja kasutus (<span lang="zh-Hant">體用</span>).</strong> Ploomiõie numeroloogias on vastuse lugemiseks oma viis. Trigramm, kus muutuvat joont ei ole, on <em>keha</em> – sina ise ja sinu olukord. Trigramm, kus on muutuv joon, on <em>kasutus</em> – asi, mille kohta küsid. Kummalgi on üks viiest elemendist (vt „Trigrammid“) ja nende suhe näitab vastuse üldist suunda:</p>
+          <ul>
+            <li><strong>Kasutus toidab keha</strong> – väga soodne: abi ja tugi tulevad väljastpoolt.</li>
+            <li><strong>Sama element</strong> – soodne: asjad sobivad kokku ja liiguvad sujuvalt.</li>
+            <li><strong>Keha valitseb kasutust</strong> – soodne, kuid nõuab pingutust.</li>
+            <li><strong>Keha toidab kasutust</strong> – kulutav: annad rohkem, kui saad.</li>
+            <li><strong>Kasutus valitseb keha</strong> – ebasoodne: olukord surub sinu peale.</li>
+          </ul>
+          <p>„Meihua Yishu“ ütleb lühidalt: „sama element on soodne, kahjustamine ebasoodne ja keha toitmine samuti halb märk“ (<span lang="zh-Hant">比和為吉克為凶，生用亦為凶兆矣</span>). Rakendus näitab keha ja kasutust iga „Küsimusest“ ja „Aja põhjal“ lugemise juures.</p>
           <p>Ploomiõie traditsioonis võetakse arve ka sellest, mida parasjagu näed või kuuled – näiteks lindude arv puul või kellalöökide arv.</p>
         </section>
 
@@ -741,9 +764,18 @@ footer a{color:inherit}
           <h3>Trigrammid</h3>
           <p>Iga heksagramm koosneb kahest kolmejoonelisest osast ehk trigrammist. Alumine trigramm kirjeldab sinu sisemist olukorda, ülemine seda, mis toimub väljaspool.</p>
           <div class="trig" id="trigList"></div>
+          <p><strong>Pere, keha ja loomad.</strong> „Kümne tiiva“ peatükk „Shuogua“ (<span lang="zh-Hant">說卦</span>) seob iga trigrammi pereliikme, kehaosa ja loomaga (Legge tõlke järgi, peatükid 8–10). Taevas on isa ja Maa ema; nende „lapsed“ on ülejäänud kuus trigrammi. Poegadel on üks jangi joon (Äikesel all, Veel keskel, Mäel üleval), tütardel üks jini joon samades kohtades. Iga kaardi esimene rida on pereliige, kehaosa ja loom.</p>
+          <p><strong>Viis elementi.</strong> Hilisemas, Han-aja traditsioonis on igal trigrammil ka üks viiest elemendist (<span lang="zh-Hant">五行</span>): Taevas ja Järv on metall, Tuli on tuli, Äike ja Tuul puu, Vesi vesi ning Mägi ja Maa maa. Elemendid toidavad üksteist ringis puu → tuli → maa → metall → vesi → puu ja kahjustavad üle ühe: puu → maa → vesi → tuli → metall → puu. Seda kasutab Ploomiõie numeroloogia vastuse lugemisel (vt „Keha ja kasutus“).</p>
           <p><strong>Kuidas trigrammid tekivad.</strong> „Muutuste raamatu“ kommentaar „Xici“ ütleb: „Muutustes on suur algus (<span lang="zh-Hant">太極</span>). See sünnitab kaks vormi (<span lang="zh-Hant">兩儀</span>), kaks vormi sünnitavad neli kujutist (<span lang="zh-Hant">四象</span>) ja neli kujutist kaheksa trigrammi (<span lang="zh-Hant">八卦</span>).“ Joonis näitab seda samm-sammult: igal astmel lisandub üles üks joon – kas jang (katkematu) või jin (katkendlik).</p>
           <figure class="tree"><div id="trigTree"></div><figcaption>Suurest algusest kaheksa trigrammini – joonis Shao Yongi ja Zhu Xi skeemi järgi</figcaption></figure>
           <p>Neli kujutist kannavad samu nimesid nagu joonte väärtused: vana jang (9), noor jin (8), noor jang (7) ja vana jin (6). Neile vastavad ka aastaajad – nii, nagu trigrammid paiknevad varasema taeva ringis: Taevas on lõunas (suvi), Tuli idas (kevad), Vesi läänes (sügis) ja Maa põhjas (talv). Mõnes allikas on kevad ja sügis vahetuses, sest noore jangi nimi (<span lang="zh-Hant">少陽</span>) seostub kevadega. Alumises reas on trigrammid nn varasema taeva järjekorras – sellest tulevad Ploomiõie numeroloogia trigrammide numbrid 1–8. Sama põhimõte (jin 0, jang 1) on heksagrammide vaate Fu Xi järjekorra aluseks. Sellise joonise tegi tuntuks Songi aja filosoof Shao Yong ja hiljem Zhu Xi.</p>
+        </section>
+
+        <section class="gsec">
+          <h3>Aastaring: 12 kuu heksagrammi</h3>
+          <p>Han-aja õpetlane Meng Xi (<span lang="zh-Hant">孟喜</span>, 1. sajand eKr) seostas 12 heksagrammi aasta kuudega (<span lang="zh-Hant">十二消息卦</span>, „kasvu ja kahanemise heksagrammid“). Talvisest pööripäevast kasvab jang alt üles ühe joone kaupa, kuni 4. kuul on kõik jooned jang (1. Loov jõud). Suvisest pööripäevast hakkab samamoodi kasvama jin, kuni 10. kuul on kõik jooned jin (2. Vastuvõtlikkus). Siis algab ring uuesti.</p>
+          <figure class="ring"><div id="xiaoxiRing"></div><figcaption>Talv all, suvi üleval – nagu Hiina joonistel, kus lõuna on üleval. Klõpsa heksagrammil, et see avada.</figcaption></figure>
+          <p>Kuud on Hiina kalendri kuud ja kuupäevad on ligikaudsed (päikeseaasta järgi). Nende 12 heksagrammi kaardil on näha, millisele kuule need vastavad. Crowley taro Päikese kaardid (vt „Heksagrammid ja taro“) kasutavad samu heksagramme, kuid seovad need tähtkujudega teisiti kui Hiina kalender.</p>
         </section>
 
         <section class="gsec">
@@ -977,6 +1009,69 @@ function oldNameHTML(h){
   const n = MWD_NAME[h.n];
   return `<p class="old-name">Mawangdui siidkäsikirjas (168 eKr): ${n ? `<span class="h" lang="zh-Hant">${n}</span>` : 'sama nimi'}, järjekorras ${mwdPos(h)}.</p>`;
 }
+/* Viis elementi (五行) trigrammidel – Han-aja ja Ploomiõie numeroloogia traditsioon. */
+const WUXING = {qian:'metall', dui:'metall', li:'tuli', zhen:'puu', xun:'puu', kan:'vesi', gen:'maa', kun:'maa'};
+const WX_ZH = {metall:'金', tuli:'火', puu:'木', vesi:'水', maa:'土'};
+const WX_GEN = {puu:'tuli', tuli:'maa', maa:'metall', metall:'vesi', vesi:'puu'};   // toidab (相生)
+const WX_CTL = {puu:'maa', maa:'vesi', vesi:'tuli', tuli:'metall', metall:'puu'};   // kahjustab (相克)
+/* „Shuogua“ (說卦) peatükid 8–10 Legge tõlke järgi: pereliige, kehaosa, loom. */
+const SHUOGUA = {qian:['isa','pea','hobune'], kun:['ema','kõht','härg'], zhen:['vanim poeg','jalad','draakon'], xun:['vanim tütar','reied','kodulind'], kan:['keskmine poeg','kõrvad','siga'], li:['keskmine tütar','silmad','faasan'], gen:['noorim poeg','käed','koer'], dui:['noorim tütar','suu','lammas']};
+const triByBits = b => Object.keys(TRI).find(k=>TRI[k].bits===b);
+/* Keha ja kasutus (體用): trigramm ilma muutuva jooneta on keha, muutuva joonega kasutus. Ainult ühe muutuva joonega lugemisel. */
+const TIYONG = {
+  same:['Sama element','soodne','Keha ja kasutus on sama elemendiga: sina ja asi, mille kohta küsid, sobite kokku ning asjad liiguvad sujuvalt.'],
+  yongGen:['Kasutus toidab keha','väga soodne','Asi ise toetab sind – abi ja tugi tulevad väljastpoolt ning sa saad rohkem, kui pead andma.'],
+  tiCtl:['Keha valitseb kasutust','soodne','Sul on olukorra üle võim. Edu tuleb, kuid see nõuab sinu enda pingutust.'],
+  tiGen:['Keha toidab kasutust','kulutav','Annad asjale rohkem, kui tagasi saad – jõud, aeg või raha kuluvad. Mõtle, kas see on seda väärt.'],
+  yongCtl:['Kasutus valitseb keha','ebasoodne','Olukord surub sinu peale. Ole ettevaatlik, ära sunni asju ja hoia oma jõudu.']
+};
+function tiYong(lines){
+  const ch = lines.map((v,i)=>isChg(v)?i:-1).filter(i=>i>=0);
+  if(ch.length!==1) return null;
+  const b = primaryBits(lines), lo = triByBits(b.slice(0,3)), up = triByBits(b.slice(3));
+  const yongUp = ch[0] >= 3, ti = yongUp ? lo : up, yong = yongUp ? up : lo;
+  const eT = WUXING[ti], eY = WUXING[yong];
+  const rel = eT===eY ? 'same' : WX_GEN[eY]===eT ? 'yongGen' : WX_CTL[eT]===eY ? 'tiCtl' : WX_GEN[eT]===eY ? 'tiGen' : 'yongCtl';
+  return {ti, yong, eT, eY, rel};
+}
+function tiYongHTML(r){
+  if(r.method!=='meihua' && r.method!=='time') return '';
+  const t = tiYong(r.lines); if(!t) return '';
+  const tri = k => `<b>${TRI[k].sym} ${TRI[k].name}</b> – element ${WUXING[k]} (<span lang="zh-Hant">${WX_ZH[WUXING[k]]}</span>)`;
+  const [name, verdict, text] = TIYONG[t.rel];
+  return `<div class="guide tiyong"><strong>Keha ja kasutus</strong>
+    <p>Keha (<span lang="zh-Hant">體</span>) – sina ja sinu olukord: ${tri(t.ti)}. Kasutus (<span lang="zh-Hant">用</span>) – asi, mille kohta küsid: ${tri(t.yong)}; selles trigrammis on muutuv joon.</p>
+    <p><span class="rel">${name} – ${verdict}.</span> ${text}</p>
+    <small>Ploomiõie numeroloogia traditsiooniline lugemisviis viie elemendi järgi. Vt juhendi jaotist „Ploomiõie numeroloogia“.</small></div>`;
+}
+/* 12 kuu heksagrammi (十二消息卦, Meng Xi, 1. saj eKr): jang kasvab talvisest pööripäevast, jin suvisest. Kuud Hiina kalendri järgi, kuupäevad päikeseaasta järgi ligikaudsed. */
+const XIAOXI = [[24,'子',11,'7. dets – 5. jaan','talvine pööripäev'],[19,'丑',12,'6. jaan – 3. veebr',''],[11,'寅',1,'4. veebr – 5. märts',''],[34,'卯',2,'6. märts – 4. apr','kevadine pööripäev'],[43,'辰',3,'5. apr – 5. mai',''],[1,'巳',4,'6. mai – 5. juuni',''],[44,'午',5,'6. juuni – 6. juuli','suvine pööripäev'],[33,'未',6,'7. juuli – 7. aug',''],[12,'申',7,'8. aug – 7. sept',''],[20,'酉',8,'8. sept – 7. okt','sügisene pööripäev'],[23,'戌',9,'8. okt – 6. nov',''],[2,'亥',10,'7. nov – 6. dets','']];
+function xiaoxiPhase(i){
+  const k = i%6 + 1, yang = i<6, word = yang ? 'jang' : 'jin';
+  if(k===6) return yang ? 'Kõik kuus joont on jang – jangi tipp.' : 'Kõik kuus joont on jin – jini tipp.';
+  if(k===1) return yang ? 'Alt on tulnud esimene jangi joon – jang hakkab taas kasvama.' : 'Alt on tulnud esimene jini joon – jin hakkab kasvama.';
+  if(k===3) return `Kolm ${word}i joont all – jang ja jin on tasakaalus, ${word} tõuseb.`;
+  return `${['','','Kaks','','Neli','Viis'][k]} ${word}i joont alt – ${word} kasvab.`;
+}
+function xiaoxiHTML(h){
+  const i = XIAOXI.findIndex(x=>x[0]===h.n); if(i<0) return '';
+  const [n, br, m, dates, ev] = XIAOXI[i];
+  return `<p class="old-name">Hiina aastaringis: ${m}. kuu (<span lang="zh-Hant">${br}</span>, umbes ${dates})${ev ? ' – '+ev : ''}. ${xiaoxiPhase(i)}</p>`;
+}
+function xiaoxiRingSVG(){
+  const W=440, c=W/2, R=158;
+  let h=`<circle class="rc" cx="${c}" cy="${c}" r="${R}"/>`;
+  h += `<text class="ssn" x="${c}" y="${c-R+64}">suvi</text><text class="ssn" x="${c}" y="${c+R-56}">talv</text><text class="ssn" x="${c-R+62}" y="${c+5}">kevad</text><text class="ssn" x="${c+R-62}" y="${c+5}">sügis</text>`;
+  XIAOXI.forEach(([n,br,m],i)=>{
+    const a = Math.PI/2 + i*Math.PI/6, x = c + R*Math.cos(a), y = c + R*Math.sin(a);   // 復 all (talv), päripäeva: kevad vasakul, suvi üleval
+    const bits = HEX[n-1].bits; let g='';
+    for(let k=0;k<6;k++){ const yy = y+16-k*6.5, yang = bits[k]==='1';
+      g += yang ? `<rect x="${x-13}" y="${yy}" width="26" height="4" rx="1"/>` : `<rect x="${x-13}" y="${yy}" width="11" height="4" rx="1"/><rect x="${x+2}" y="${yy}" width="11" height="4" rx="1"/>`; }
+    const lx = c + (R+46)*Math.cos(a), ly = c + (R+46)*Math.sin(a) + 5;
+    h += `<g class="hexlink" data-n="${n}" role="button" tabindex="0" aria-label="${n}. ${HEX[n-1].en}, ${m}. kuu"><circle cx="${x}" cy="${y}" r="24" fill="var(--surface)" stroke="var(--rule)"/>${g}<text x="${lx}" y="${ly}">${n} <tspan class="br" lang="zh-Hant">${br}</tspan></text></g>`;
+  });
+  return `<svg viewBox="-20 -20 ${W+40} ${W+40}" role="img" aria-label="12 kuu heksagrammi aastaringis: talvisest pööripäevast kasvab jang, suvisest jin.">${h}</svg>`;
+}
 /* Aleister Crowley, „The Book of Thoth“ (1944): heksagrammid 16 õukonnakaardil ja viiel Päikese dekaani kaardil.
    Elemendid on trigrammid: tuli ☳ Äike, vesi ☱ Järv, õhk ☴ Tuul, maa ☶ Mägi. Kaardi tase (Rüütel = tuli, Kuninganna = vesi,
    Prints = õhk, Printsess = maa) on ülemine trigramm, mast (Keppide = tuli, Karikate = vesi, Mõõkade = õhk, Ketaste = maa) alumine –
@@ -1045,6 +1140,7 @@ function cardHTML(h, role, vals, opts){
     <div class="legge"><div class="src-row"><span class="src">Otsus · ${srcTag()}</span>${toggleBtn()}</div>${classic(L&&L.j)}</div>
     <div class="legge"><div class="src-row"><span class="src">Pilt · ${srcTag()}</span></div>${classic(L&&L.x)}</div>
     ${oldNameHTML(h)}
+    ${xiaoxiHTML(h)}
     ${crowleyHTML(h)}
     ${lines}
   </article>`;
@@ -1086,6 +1182,7 @@ function readingHTML(r){
       <div class="meta">${meta}</div></div>`;
   h += `<div class="pair${rel?'':' single'}">${cardHTML(p, 'Põhiheksagramm · praegu', r.lines, {lines:'details', hl:g.ch, openDetails:!g.ch.length})}${rel?`<div class="arrow" aria-hidden="true">→</div>${cardHTML(rel,'Seotud heksagramm · kuhu see viib', bitsToVals(rel.bits))}`:''}</div>`;
   h += `<div class="guide"><strong>${g.title}</strong><p>${g.text}</p><small>Need on levinud lugemisreeglid; traditsioonid erinevad.</small></div>`;
+  h += tiYongHTML(r);
   h += slipHTML(r.lines);
   if(g.ch.length){
     const L = legge(p.n);
@@ -1623,7 +1720,8 @@ function renderGuide(){
   $('#shichen').innerHTML = SHICHEN.map((c,i)=>{ const a=(23+2*i)%24, e=(a+2)%24; return `<div><span class="c" lang="zh-Hant">${c}</span><b>${i+1} · ${ANIMALS[i]}</b><span>kell ${a}–${e}</span></div>`; }).join('');
   $('#trigTree').innerHTML = trigTreeSVG();
   $('#crowleyList').innerHTML = crowleyGuideHTML();
-  $('#trigList').innerHTML = Object.values(TRI).map(t=>`<div><span class="s" aria-hidden="true">${t.sym}</span><span><b>${t.name}</b><small>${t.attr}</small></span></div>`).join('');
+  $('#trigList').innerHTML = Object.entries(TRI).map(([k,t])=>`<div><span class="s" aria-hidden="true">${t.sym}</span><span><b>${t.name}</b><small>${t.attr}</small><span class="sg">${SHUOGUA[k][0]} · ${SHUOGUA[k][1]} · ${SHUOGUA[k][2]}</span><span class="sg">element: <b>${WUXING[k]}</b> <span lang="zh-Hant">${WX_ZH[WUXING[k]]}</span></span></span></div>`).join('');
+  $('#xiaoxiRing').innerHTML = xiaoxiRingSVG();
 }
 
 /* ---------- vaated ---------- */
@@ -1652,6 +1750,7 @@ $('#orderRow').addEventListener('click', e=>{ const b=e.target.closest('button')
 $('#triFilter').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t||null; if(b.dataset.pos==='up') triUp=t; else triLo=t; renderTriFilter(); renderLibrary(); const nb=$(`#triFilter button[data-pos="${b.dataset.pos}"][data-t="${b.dataset.t}"]`); if(nb) nb.focus(); });
 $('#grid64').addEventListener('click', e=>{ const t=e.target.closest('.tile'); if(t) openHex(+t.dataset.n); });
 $('#view-juhend').addEventListener('click', e=>{ const b=e.target.closest('.hexlink'); if(b) openHex(+b.dataset.n); });
+$('#view-juhend').addEventListener('keydown', e=>{ const b=e.target.closest && e.target.closest('g.hexlink'); if(b && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openHex(+b.dataset.n); } });
 $('#dlg').addEventListener('click', e=>{ const d=$('#dlg'); if(e.target===d || e.target.id==='dlgClose'){ try{ d.close(); }catch(_){ d.removeAttribute('open'); } } });
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-classic-toggle]'); if(!b) return;

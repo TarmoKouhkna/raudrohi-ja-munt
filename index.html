@@ -244,6 +244,15 @@ details.all-lines summary{cursor:pointer;color:var(--jade);font-weight:500;font-
 .guide strong{font-family:var(--f-display);font-size:19px}
 .guide p{margin:0;max-width:75ch}
 .guide small{color:var(--muted)}
+.calm{position:fixed;inset:0;z-index:1000;background:#0b0f0a}
+.calm[hidden]{display:none}
+.calm video{display:block;width:100%;height:100%;object-fit:cover}
+.calm-bar{position:absolute;top:max(14px, env(safe-area-inset-top));right:max(14px, env(safe-area-inset-right));display:flex;gap:8px;transition:opacity .8s ease}
+.calm button{border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-family:var(--f-body);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.calm button:hover{background:rgba(0,0,0,.55)}
+.calm.idle{cursor:none}
+.calm.idle .calm-bar{opacity:0;pointer-events:none}
+.calm-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px !important;padding:12px 26px !important}
 .summary{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--bronze);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
 .summary h3{margin:0;font-family:var(--f-display);font-size:19px;font-weight:600}
 .summary .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;align-items:baseline}
@@ -868,11 +877,17 @@ footer a{color:inherit}
   <footer>
     <span>Klassikaline tekst on eestindatud James Legge 1882. aasta tõlke järgi.</span>
     <span>Mündi kotkas: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0)</span>
-    <span><a href="#juhend">Juhend</a> · <a href="https://github.com/TarmoKouhkna/raudrohi-ja-munt">Lähtekood GitHubis</a></span>
+    <span><a href="#juhend">Juhend</a> · <a href="#motisklus">Mõtisklus</a> · <a href="https://github.com/TarmoKouhkna/raudrohi-ja-munt">Lähtekood GitHubis</a></span>
   </footer>
 </div>
 
 <dialog id="dlg" aria-label="Heksagrammi kirjeldus"><div class="card" id="dlgBody"></div></dialog>
+
+<div class="calm" id="calm" role="dialog" aria-modal="true" aria-label="Mõtisklus – lõputult korduv video tuules hõljuvast rohust" hidden>
+  <video id="calmVideo" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+  <div class="calm-bar"><button type="button" id="calmFull" hidden>Täisekraan</button><button type="button" id="calmClose">Tagasi</button></div>
+  <button type="button" class="calm-play" id="calmPlay" hidden>Esita</button>
+</div>
 
 <script>
 (function(){
@@ -1815,7 +1830,28 @@ function renderGuide(){
 
 /* ---------- vaated ---------- */
 const VIEWS=['cast','library','journal','juhend'];
+/* Mõtisklus (#motisklus): täisekraanil lõputult korduv video, katab rakenduse; „Tagasi“ viib eelmisse vaatesse.
+   Video laaditakse alles esimesel avamisel; vähendatud liikumise korral ei käivitu ise. */
+let calmPrev='cast', calmTimer=null;
+function wakeCalm(){ const c=$('#calm'); c.classList.remove('idle'); clearTimeout(calmTimer); calmTimer=setTimeout(()=>c.classList.add('idle'), 3000); }
+function openCalm(){
+  const c=$('#calm'), v=$('#calmVideo');
+  if(!c.hidden) return;
+  c.hidden=false; document.body.style.overflow='hidden';
+  if(!v.getAttribute('src')){ v.poster='media/motisklus.jpg'; v.src='media/motisklus.mp4'; }
+  $('#calmFull').hidden = !(document.fullscreenEnabled && c.requestFullscreen);
+  const showPlay = () => { $('#calmPlay').hidden=false; };
+  if(reduceMotion) showPlay(); else { const pr=v.play(); if(pr && pr.catch) pr.catch(showPlay); }
+  wakeCalm(); $('#calmClose').focus({preventScroll:true});
+}
+function closeCalm(){
+  const c=$('#calm'); if(c.hidden) return;
+  c.hidden=true; document.body.style.overflow=''; $('#calmVideo').pause(); clearTimeout(calmTimer);
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
 function route(){
+  if(location.hash==='#motisklus'){ openCalm(); return; }
+  closeCalm(); calmPrev = location.hash.slice(1) || 'cast';
   const m = location.hash.match(/^#lugemine-([6-9]{6})$/);
   if(m){
     if(!(state.current && state.current.lines.join('')===m[1])) showShared([...m[1]].map(Number));
@@ -1826,6 +1862,12 @@ function route(){
 }
 
 /* ---------- sündmused ---------- */
+['mousemove','touchstart','keydown','click'].forEach(ev=>$('#calm').addEventListener(ev, wakeCalm, {passive:true}));
+$('#calmClose').addEventListener('click', ()=>{ location.hash = calmPrev; });
+$('#calmPlay').addEventListener('click', ()=>{ const v=$('#calmVideo'); const pr=v.play(); $('#calmPlay').hidden=true; if(pr && pr.catch) pr.catch(()=>{ $('#calmPlay').hidden=false; }); });
+$('#calmFull').addEventListener('click', ()=>{ const c=$('#calm'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else c.requestFullscreen().catch(()=>{}); });
+document.addEventListener('fullscreenchange', ()=>{ $('#calmFull').textContent = document.fullscreenElement ? 'Välju täisekraanist' : 'Täisekraan'; });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#calm').hidden && !document.fullscreenElement){ location.hash = calmPrev; } });
 tossBtn.addEventListener('click', toss);
 allBtn.addEventListener('click', tossAll);
 resetBtn.addEventListener('click', reset);

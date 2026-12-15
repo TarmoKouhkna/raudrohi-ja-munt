@@ -1,7 +1,7 @@
 /* Raudrohi & Münt – service worker: võimaldab rakendust kasutada ka ilma võrguühenduseta.
    Oma failide puhul proovitakse esmalt võrku (nii jõuavad uuendused kohe kasutajani)
    ja ainult ühenduse puudumisel kasutatakse vahemälu. Fondid tulevad vahemälust. */
-const CACHE = 'raudrohi-v2';
+const CACHE = 'raudrohi-v3';
 const CORE = [
   './', 'index.html', 'legge-et.json', 'legge.json', 'jooned.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-32.png', 'icons/apple-touch-icon.png'
@@ -35,6 +35,9 @@ self.addEventListener('fetch', e => {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // Video (media/): ei salvestata vahemällu – see on suur ja brauser laadib seda osade kaupa (Range, 206)
+  if (req.headers.has('range') || url.pathname.includes('/media/')) return;
 
   // Oma failid: esmalt võrk, ühenduse puudumisel vahemälu
   e.respondWith(

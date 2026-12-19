@@ -463,7 +463,7 @@ a.btn{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
 .end-actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn.ghost{padding-inline:8px;background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.ghost:hover{color:var(--ink);border-color:transparent}
-.actions .btn.ghost:first-of-type{margin-left:auto}
+.actions-sub{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-10px 0 0 -8px}
 details.classic-box{border-top:1px solid var(--rule);padding-top:4px}
 details.classic-box > summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--jade);font-weight:500;font-size:14px}
 details.classic-box > div{display:flex;flex-direction:column;gap:12px;padding-bottom:4px}
@@ -596,6 +596,8 @@ footer a{color:inherit;display:inline-block;padding:12px 0}
           <div class="actions">
             <button class="btn primary" type="button" id="tossBtn">Heida joon 1 (kuuest)</button>
             <button class="btn" type="button" id="allBtn">Heida kõik kuus</button>
+          </div>
+          <div class="actions-sub">
             <button class="btn ghost" type="button" id="undoBtn">Võta viimane joon tagasi</button>
             <button class="btn ghost" type="button" id="resetBtn">Alusta uuesti</button>
           </div>

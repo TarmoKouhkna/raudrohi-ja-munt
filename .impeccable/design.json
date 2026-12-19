@@ -37,7 +37,7 @@
       "pronks": {
         "role": "primary",
         "displayName": "Pronks",
-        "canonical": "#8A611E",
+        "canonical": "#7A5418",
         "tonalRamp": [
           "#271B08",
           "#46310E",
@@ -178,7 +178,7 @@
       "refersTo": "card",
       "description": "Lugemise kokkuvõte pronksist servaga.",
       "html": "<section class=\"ds-summary\"><h3>Lühidalt</h3><div class=\"ds-row\"><span>Praegu</span><p>Ootamine: jõud koguneb, aga aeg pole veel küps.</p></div></section>",
-      "css": ".ds-summary{background:var(--surface,#F7F8F4);border:1px solid var(--rule,#C9D0C7);border-left:4px solid var(--bronze,#8A611E);border-radius:12px;padding:14px 18px;font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink,#1B2130)}.ds-summary h3{margin:0 0 8px;font:600 19px 'Cormorant Garamond',Georgia,serif}.ds-row{display:grid;grid-template-columns:110px 1fr;gap:14px}.ds-row span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#586170)}.ds-row p{margin:0}"
+      "css": ".ds-summary{background:var(--surface,#F7F8F4);border:1px solid var(--bronze,#7A5418);border-radius:12px;padding:14px 18px;font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink,#1B2130)}.ds-summary h3{margin:0 0 8px;font:600 19px 'Cormorant Garamond',Georgia,serif}.ds-row{display:grid;grid-template-columns:110px 1fr;gap:14px}.ds-row span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#586170)}.ds-row p{margin:0}"
     },
     {
       "name": "Klassikaline tekst",
@@ -194,7 +194,7 @@
       "refersTo": "card",
       "description": "Jang, jin ja muutuv joon.",
       "html": "<div class=\"ds-hex\"><i class=\"ds-ln\"></i><i class=\"ds-ln ds-yin\"></i><i class=\"ds-ln ds-chg\"></i></div>",
-      "css": ".ds-hex{display:flex;flex-direction:column-reverse;gap:9px;width:120px}.ds-ln{display:block;height:14px;border-radius:2px;background:var(--ink,#1B2130)}.ds-yin{background:linear-gradient(to right,var(--ink,#1B2130) 0 42%,transparent 42% 58%,var(--ink,#1B2130) 58% 100%)}.ds-chg{background:var(--bronze,#8A611E)}"
+      "css": ".ds-hex{display:flex;flex-direction:column-reverse;gap:9px;width:120px}.ds-ln{display:block;height:14px;border-radius:2px;background:var(--ink,#1B2130)}.ds-yin{background:linear-gradient(to right,var(--ink,#1B2130) 0 42%,transparent 42% 58%,var(--ink,#1B2130) 58% 100%)}.ds-chg{background:var(--bronze,#7A5418)}"
     }
   ],
   "narrative": {
@@ -226,7 +226,7 @@
     ],
     "dos": [
       "Do hoia tänapäevane tekst sansis ja klassikaline tekst kursiivses Cormorantis, et kaks häält oleksid eristatavad.",
-      "Do kasuta pronksi (#8A611E) ainult muutuse ja võtmekoha märkimiseks.",
+      "Do kasuta pronksi (#7A5418) ainult muutuse ja võtmekoha märkimiseks.",
       "Do kasuta piiritlemiseks 1px joont (#C9D0C7) ja toonikihte (pind / süvend), mitte varje.",
       "Do kasuta monospace'i ainult arvude, joonte kohtade ja arvutuste jaoks.",
       "Do kontrolli iga uut värvi ka tumedas teemas ja telefonilaiusel 390px."
@@ -236,7 +236,9 @@
       "Don't lisa esoteerilist kitši: tähistaevast, lillasid gradiente, kristalle ega „müstilisi“ ikoone.",
       "Don't lisa neoonvärve, klaasiefekte ega paksu varjuga hõljuvaid kaarte.",
       "Don't lisa liidese elementidele varju; vari kuulub ainult müntidele ja liistakule.",
-      "Don't kasuta klassikalise teksti kursiivset antiikvat tänapäevase selgituse jaoks."
+      "Don't kasuta klassikalise teksti kursiivset antiikvat tänapäevase selgituse jaoks.",
+      "Don't pane ümara kasti ühele küljele värvilist riba ega pealkirja kohale suurtähtedega silti; kasuta täisraami või toonitausta.",
+      "Don't tee puuteala väiksemaks kui 44px."
     ]
   }
 }

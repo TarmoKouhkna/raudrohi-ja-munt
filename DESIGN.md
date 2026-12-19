@@ -8,8 +8,9 @@ colors:
   tint: "#1B2130"
   hall-tint: "#586170"
   joon: "#C9D0C7"
-  pronks: "#8A611E"
+  pronks: "#7A5418"
   pronks-hele: "#E9DCC0"
+  pronksi-hall: "#54462E"
   jade: "#356656"
   jade-hele: "#D5E4DC"
   pitserpunane: "#A8342A"
@@ -154,7 +155,7 @@ Vaoshoitud paberi- ja tindipalett, kus kolm aktsenti kannavad igaüks oma tähen
 
 ### Primary
 - **Pitserpunane** (#A8342A, tume #B8453A): ainult logo pitser (`.seal`), meetodite pitserid (`.y-seal`, `.m-seal`), ploomiõie kroonlehed ja raudrohuvarte side. Teksti ega nuppude värv see ei ole.
-- **Pronks** (#8A611E, tume #D3A75C): muutuvad jooned ja nende märgid, võtmekoha silt, „Lühidalt“ vasak serv, „Millest hoiduda“. Pehme taust **Pronksi helk** (#E9DCC0) on juhise ja võtmerea taust.
+- **Pronks** (#7A5418, tume #D3A75C): muutuvad jooned ja nende märgid, võtmekoha silt, „Lühidalt“ raam, „Millest hoiduda“. Pronksi helgil on teisene tekst **Pronksi hall** (#54462E, tume #C4B08A), mitte tavaline hall. Pehme taust **Pronksi helk** (#E9DCC0) on juhise ja võtmerea taust.
 
 ### Secondary
 - **Jade** (#356656, tume #86BBA7): lingid, fookusrõngas, „Mida teha“, keelelüliti, juhendi sisukord. Pehme taust **Jadehelk** (#D5E4DC) on näidislugemise sildil.
@@ -224,7 +225,7 @@ Lame süsteem toonikihtidega: paber → pind (kaart) → süvend (sisselõige). 
 
 **Kaart (`.card`)** – heksagrammi kaart: number ja trigrammid ülal, hiina märk + pinyin + nimi, märksõnad, selgitus, „Mida teha / Millest hoiduda“ kastid, klassikaline tekst eraldusjoone all.
 
-**Lühidalt (`.summary`)** – lugemise kokkuvõte: pind, 4px pronksist vasak serv, read „Praegu / Võtmekoht / Suund“.
+**Lühidalt (`.summary`)** – lugemise kokkuvõte: pind, 1px pronksist raam (mitte ühepoolne serv), read „Praegu / Võtmekoht / Suund“.
 
 **Juhis (`.guide`)** – pronksi helgi taustal kast, mis ütleb, millele lugemisel kaalu anda.
 
@@ -234,13 +235,15 @@ Lame süsteem toonikihtidega: paber → pind (kaart) → süvend (sisselõige). 
 
 **Signature: mündid, raudrohuvarred, ploomiõis, bambusliistak** – illustreerivad heitmisviise ja on ainsad reljeefsed elemendid.
 
+**Süvateave** – klassikaline tekst, Mawangdui, aastaring ja taro on kaardil `<details>`-i „Klassikaline tekst ja lisateave“ all; lugemises algab kõik „Lühidalt“ all lihtsast ja süveneb avamisel.
+
 **Fookus** – 2px jaderõngas, 2px nihkega, kõigil interaktiivsetel elementidel.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** hoia tänapäevane tekst sansis ja klassikaline tekst kursiivses Cormorantis, et kaks häält oleksid eristatavad.
-- **Do** kasuta pronksi (#8A611E) ainult muutuse ja võtmekoha märkimiseks.
+- **Do** kasuta pronksi (#7A5418) ainult muutuse ja võtmekoha märkimiseks.
 - **Do** kasuta piiritlemiseks 1px joont (#C9D0C7) ja toonikihte (pind / süvend), mitte varje.
 - **Do** kasuta monospace'i ainult arvude, joonte kohtade ja arvutuste jaoks.
 - **Do** kontrolli iga uut värvi ka tumedas teemas ja telefonilaiusel 390px.
@@ -251,3 +254,5 @@ Lame süsteem toonikihtidega: paber → pind (kaart) → süvend (sisselõige). 
 - **Don't** lisa neoonvärve, klaasiefekte ega paksu varjuga hõljuvaid kaarte.
 - **Don't** lisa liidese elementidele varju; vari kuulub ainult müntidele ja liistakule.
 - **Don't** kasuta klassikalise teksti kursiivset antiikvat tänapäevase selgituse jaoks.
+- **Don't** pane ümara kasti ühele küljele värvilist riba ega pealkirja kohale suurtähtedega silti; kasuta täisraami või toonitausta.
+- **Don't** tee puuteala väiksemaks kui 44px.

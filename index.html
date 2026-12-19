@@ -722,7 +722,7 @@ footer a{color:inherit;display:inline-block;padding:12px 0}
         <section class="gsec">
           <h3>Raudrohuvarred</h3>
           <p>Raudrohuvartega heitmine on I Chingi vanim kirjeldatud heitmisviis – seda kirjeldab juba „Muutuste raamatu“ kommentaar „Xici“ (<span lang="zh-Hant">繫辭</span>). Raudrohi on ka Eestis tavaline taim; Hiinas peeti selle sirgeid ja pikki varsi pühaks. Päris vartega on heitmine aeglane: kuue joone saamiseks kulub 15–30 minutit. See aeglus on osa meetodist – küsimusse jõuab rahulikult süveneda.</p>
-          <p><strong>Rakenduses.</strong> Kui valid „Raudrohuvarred“, loositakse iga joon samade tõenäosustega, mis tekivad päris vartega heites: 6 – 1/16, 7 – 5/16, 8 – 7/16 ja 9 – 3/16. Animatsioon näitab, kuidas kimp jaguneb kaheks hunnikuks ja tuleb kokku tagasi. Vajuta kuus korda „Heida joon“ või korraga „Heida kõik kuus“ – jooned tekivad alt üles.</p>
+          <p><strong>Rakenduses.</strong> Kui valid „Raudrohuvarred“, selgitatakse iga joon samade tõenäosustega, mis tekivad päris vartega heites: 6 – 1/16, 7 – 5/16, 8 – 7/16 ja 9 – 3/16. Animatsioon näitab, kuidas kimp jaguneb kaheks hunnikuks ja tuleb kokku tagasi. Vajuta kuus korda „Heida joon“ või korraga „Heida kõik kuus“ – jooned tekivad alt üles.</p>
           <p><strong>Päris vartega.</strong> Vaja on 50 kuivatatud raudrohuvart (sobivad ka ühepikkused peenikesed pulgad) ja tühja lauda. Võta alguses üks vars kõrvale – see jääb kõrvale kogu heite ajaks ja seda ei kasutata. Traditsiooni järgi sümboliseerib see suurt algust (<span lang="zh-Hant">太極</span>). Kõigi kuue joone jaoks töötad 49 varrega.</p>
           <p><em>Põhimõte:</em> iga joone jaoks jagad varsi kolm korda. Igal jagamisel läheb väike peotäis varsi kõrvale ja ülejäänud varred moodustavad uue, väiksema kimbu. Pärast kolmandat jagamist loed kimbu kokku – sellest selgub joone arv.</p>
           <p><strong>Üks jagamine</strong> (näitena esimene jagamine 49 varrega)</p>
@@ -1541,7 +1541,7 @@ setInterval(()=>{ if(computed(state.method) && !document.hidden) renderMeihua();
 $('#tInput').addEventListener('change', e=>{ const v=e.target.value, d=v ? new Date(v) : null; state.at = d && !isNaN(d) ? d : null; renderMeihua(); });
 $('#tNow').addEventListener('click', ()=>{ state.at=null; renderMeihua(); });
 
-/* Raudrohuvarred: 49 vart lehvikuna; igal loosimisel jaguneb kimp kaheks hunnikuks ja tuleb kokku tagasi. */
+/* Raudrohuvarred: 49 vart lehvikuna; igal heitel jaguneb kimp kaheks hunnikuks ja tuleb kokku tagasi. */
 function buildStalks(){
   const g=$('#stalks'); if(!g) return;
   let h='';

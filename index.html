@@ -1392,7 +1392,8 @@ function renderBuilder(newIdx){
   document.querySelectorAll('.manual button').forEach(x=>x.disabled = full || state.busy);
   $('#undoBtn').hidden = computed(state.method) || !!state.current || !state.lines.length;
   $('#undoBtn').disabled = state.busy;
-  resetBtn.disabled = state.busy || (!state.lines.length && !state.current);
+  resetBtn.hidden = !state.lines.length && !state.current;
+  resetBtn.disabled = state.busy;
 }
 function setMethod(m){
   state.method=m;

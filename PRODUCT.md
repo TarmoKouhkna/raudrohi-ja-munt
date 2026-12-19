@@ -41,7 +41,7 @@ Ainus põhjalik eestikeelne I Ching. Igal heksagrammil ja joonel on algupärane 
 ## Evidence on Hand
 
 - Sisu: 64 heksagrammi algupärased selgitused (`index.html`, `RAW`), joonte seletused (`jooned.json`), Legge tekst eesti ja inglise keeles (`legge-et.json`, `legge.json`).
-- Pildid ja meedia: `icons/`, `og.png`, `media/motisklus.mp4` ja `media/motisklus.jpg`, mündi kotkas game-icons.net-ist (CC BY 3.0).
+- Pildid ja meedia: `icons/`, `og.png`, `media/motisklus.mp4` ja `media/motisklus.jpg`, mündi kull on projekti enda SVG-joonistus (`#kull-ikoon`).
 - Kasutajate tagasisidet, arvustusi ega kasutusstatistikat ei ole. Neid ei tohi välja mõelda.
 
 ## Product Principles

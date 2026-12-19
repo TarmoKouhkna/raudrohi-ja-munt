@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T06:22:49Z",
+  "title": "Design System: Raudrohi & Münt",
+  "extensions": {
+    "colorMeta": {
+      "riisipaber": {
+        "role": "neutral",
+        "displayName": "Riisipaber",
+        "canonical": "#ECEFE9",
+        "tonalRamp": [
+          "#1F231D",
+          "#353A33",
+          "#4E544B",
+          "#6A7066",
+          "#8A9086",
+          "#AEB3AB",
+          "#D2D6CE",
+          "#ECEFE9"
+        ]
+      },
+      "pitserpunane": {
+        "role": "primary",
+        "displayName": "Pitserpunane",
+        "canonical": "#A8342A",
+        "tonalRamp": [
+          "#2E0E0B",
+          "#521913",
+          "#78251C",
+          "#A8342A",
+          "#C65B4F",
+          "#DB8A80",
+          "#EDBCB5",
+          "#F9E6E3"
+        ]
+      },
+      "pronks": {
+        "role": "primary",
+        "displayName": "Pronks",
+        "canonical": "#8A611E",
+        "tonalRamp": [
+          "#271B08",
+          "#46310E",
+          "#694A16",
+          "#8A611E",
+          "#B0843D",
+          "#CCA86C",
+          "#E9DCC0",
+          "#F7F1E3"
+        ]
+      },
+      "jade": {
+        "role": "secondary",
+        "displayName": "Jade",
+        "canonical": "#356656",
+        "tonalRamp": [
+          "#0F1E19",
+          "#1C372E",
+          "#294F42",
+          "#356656",
+          "#548A78",
+          "#86BBA7",
+          "#D5E4DC",
+          "#EEF5F1"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#1B2130"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Riba ja juhendi pealkirjad."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Lugemise ja raamatukogu pealkirjad, heksagrammi nimi."
+      },
+      "classic": {
+        "displayName": "Klassikaline",
+        "purpose": "Legge tekst kursiivis."
+      },
+      "reading": {
+        "displayName": "Lugemine",
+        "purpose": "Tänapäevane selgitus ja joonte seletus."
+      },
+      "numeral": {
+        "displayName": "Arvud",
+        "purpose": "Joonte kohad, 6/7/8/9, arvutused."
+      },
+      "han": {
+        "displayName": "Hiina märgid",
+        "purpose": "Heksagrammi märk ja pitserid."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-active",
+        "value": "0 1px 2px rgba(0,0,0,.08)",
+        "purpose": "Aktiivne vaheleht süvendis; ainus liidese vari."
+      },
+      {
+        "name": "seal-edge",
+        "value": "inset 0 0 0 2px rgba(255,255,255,.22)",
+        "purpose": "Pitseri trükitud serv."
+      }
+    ],
+    "motion": [
+      {
+        "name": "line-drop",
+        "value": ".45s ease-out",
+        "purpose": "Uus joon langeb ehitajasse."
+      },
+      {
+        "name": "coin-glint",
+        "value": ".7s ease-out",
+        "purpose": "Mündi läige maandumisel."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "820px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nupp",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Tavaline nupp.",
+      "html": "<button class=\"ds-btn\">Alusta uuesti</button>",
+      "css": ".ds-btn{font:500 15px 'IBM Plex Sans',system-ui,sans-serif;border:1px solid var(--rule,#C9D0C7);background:var(--surface,#F7F8F4);color:var(--ink,#1B2130);padding:10px 18px;border-radius:10px;cursor:pointer}.ds-btn:hover{border-color:var(--muted,#586170)}.ds-btn:focus-visible{outline:2px solid var(--jade,#356656);outline-offset:2px}.ds-btn:active{background:var(--sunk,#E2E6DF)}"
+    },
+    {
+      "name": "Põhinupp",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Peamine tegevus (heida joon).",
+      "html": "<button class=\"ds-btn-primary\">Heida joon 1</button>",
+      "css": ".ds-btn-primary{font:500 15px 'IBM Plex Sans',system-ui,sans-serif;border:1px solid var(--ink,#1B2130);background:var(--ink,#1B2130);color:var(--paper,#ECEFE9);padding:10px 18px;border-radius:10px;cursor:pointer}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:2px solid var(--jade,#356656);outline-offset:2px}.ds-btn-primary:active{opacity:.8}"
+    },
+    {
+      "name": "Valikunupud",
+      "kind": "chip",
+      "refersTo": "segment-active",
+      "description": "Heitmisviisi valik.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Raudrohi</button><button>Kolm münti</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--rule,#C9D0C7);border-radius:999px;padding:3px;gap:2px}.ds-seg button{font:500 13px 'IBM Plex Sans',system-ui,sans-serif;border:0;background:transparent;padding:6px 14px;border-radius:999px;color:var(--muted,#586170);cursor:pointer}.ds-seg button[aria-pressed=true]{background:var(--ink,#1B2130);color:var(--paper,#ECEFE9)}.ds-seg button:hover{color:var(--ink,#1B2130)}.ds-seg button:focus-visible{outline:2px solid var(--jade,#356656);outline-offset:2px}"
+    },
+    {
+      "name": "Pitser",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Logo pitser.",
+      "html": "<div class=\"ds-seal\">易</div>",
+      "css": ".ds-seal{width:40px;height:40px;border-radius:5px;background:var(--seal,#A8342A);color:var(--seal-ink,#FFF7EE);display:grid;place-items:center;font:700 22px 'Noto Serif TC',serif;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}"
+    },
+    {
+      "name": "Lühidalt",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Lugemise kokkuvõte pronksist servaga.",
+      "html": "<section class=\"ds-summary\"><h3>Lühidalt</h3><div class=\"ds-row\"><span>Praegu</span><p>Ootamine: jõud koguneb, aga aeg pole veel küps.</p></div></section>",
+      "css": ".ds-summary{background:var(--surface,#F7F8F4);border:1px solid var(--rule,#C9D0C7);border-left:4px solid var(--bronze,#8A611E);border-radius:12px;padding:14px 18px;font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink,#1B2130)}.ds-summary h3{margin:0 0 8px;font:600 19px 'Cormorant Garamond',Georgia,serif}.ds-row{display:grid;grid-template-columns:110px 1fr;gap:14px}.ds-row span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#586170)}.ds-row p{margin:0}"
+    },
+    {
+      "name": "Klassikaline tekst",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Legge tekst kursiivses antiikvas.",
+      "html": "<div class=\"ds-classic\"><span>Otsus · Legge</span><p>Ootamine. Siiraga on helge edu.</p></div>",
+      "css": ".ds-classic{border-top:1px solid var(--rule,#C9D0C7);padding-top:12px}.ds-classic span{font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#586170)}.ds-classic p{margin:4px 0 0;font:italic 500 19px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--ink,#1B2130);max-width:60ch}"
+    },
+    {
+      "name": "Heksagrammi joon",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Jang, jin ja muutuv joon.",
+      "html": "<div class=\"ds-hex\"><i class=\"ds-ln\"></i><i class=\"ds-ln ds-yin\"></i><i class=\"ds-ln ds-chg\"></i></div>",
+      "css": ".ds-hex{display:flex;flex-direction:column-reverse;gap:9px;width:120px}.ds-ln{display:block;height:14px;border-radius:2px;background:var(--ink,#1B2130)}.ds-yin{background:linear-gradient(to right,var(--ink,#1B2130) 0 42%,transparent 42% 58%,var(--ink,#1B2130) 58% 100%)}.ds-chg{background:var(--bronze,#8A611E)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Õpetlase kirjutuslaud",
+    "overview": "Rakendus on vaikne töölaud, mille taga inimene oma küsimust kaalub. Laual on riisipaber, tint, pronksmündid, raudrohuvarred ja üks punane pitser. Kõik, mis ekraanile tuleb, peaks tunduma kui laual olev ese või paberile kirjutatud rida, mitte kui äpi vidin. Värv on haruldane ja tähendusega: pronks märgib muutust, jade juhatab edasi ja pitserpunane on ainult märk ja allkiri.\n\nTüpograafia kannab kahte häält. Tänapäevane selgitus on rahulik sans (IBM Plex Sans) ja klassikaline tekst kursiivne antiikva (Cormorant Garamond), nii et lugeja kuuleb kohe, kumb räägib. Hiina märgid (Noto Serif TC) ja arvud (IBM Plex Mono) on nagu tempel ja arvutus paberi serval.\n\nSelgelt tagasi lükatud: esoteeriline kitš (tähistaevas, lillad gradiendid, kristallid, mõistatuslikud sümbolid), neoon- ja „äpilik“ kujundus ning paksud varjud.",
+    "keyCharacteristics": [
+      "Paber ja tint, lame pind, õrnad joonjooned ja toonikihid.",
+      "Kaks häält: sans tänapäevale, kursiivne antiikva klassikale.",
+      "Pronks = muutus, jade = juhatus, pitserpunane = märk.",
+      "Füüsilised esemed (mündid, varred, bambusliistak, ploomiõis) on ainsad kohad, kus on reljeef ja vari.",
+      "Hele ja tume teema on võrdväärsed, tume on „öine tindipott“, mitte lihtsalt pööratud värvid."
+    ],
+    "rules": [
+      {
+        "name": "The One Seal Rule",
+        "body": "Pitserpunane on märk, mitte värv: üks pitser vaate kohta, mitte kunagi nupu, lingi ega hoiatuse taust.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bronze Means Change Rule",
+        "body": "Pronks tähendab alati muutust või võtmekohta. Kui midagi on pronksist, peab see olema seotud muutuva joone või lugemise kaaluga.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "Liidese elemendid ei heida varju. Vari ja reljeef on lubatud ainult füüsilistel esemetel (mündid, liistak).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do hoia tänapäevane tekst sansis ja klassikaline tekst kursiivses Cormorantis, et kaks häält oleksid eristatavad.",
+      "Do kasuta pronksi (#8A611E) ainult muutuse ja võtmekoha märkimiseks.",
+      "Do kasuta piiritlemiseks 1px joont (#C9D0C7) ja toonikihte (pind / süvend), mitte varje.",
+      "Do kasuta monospace'i ainult arvude, joonte kohtade ja arvutuste jaoks.",
+      "Do kontrolli iga uut värvi ka tumedas teemas ja telefonilaiusel 390px."
+    ],
+    "donts": [
+      "Don't kasuta pitserpunast (#A8342A) nuppude, linkide ega hoiatuste värvina.",
+      "Don't lisa esoteerilist kitši: tähistaevast, lillasid gradiente, kristalle ega „müstilisi“ ikoone.",
+      "Don't lisa neoonvärve, klaasiefekte ega paksu varjuga hõljuvaid kaarte.",
+      "Don't lisa liidese elementidele varju; vari kuulub ainult müntidele ja liistakule.",
+      "Don't kasuta klassikalise teksti kursiivset antiikvat tänapäevase selgituse jaoks."
+    ]
+  }
+}

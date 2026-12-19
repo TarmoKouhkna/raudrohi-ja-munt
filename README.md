@@ -68,7 +68,7 @@ Skript kontrollib, et heksagramme on 64 ja trigramme 8, nimed on unikaalsed, mä
 
 Kood ja selle rakenduse jaoks kirjutatud tekstid (selgitused, joonte seletused ja eestikeelne tõlge) on avaldatud [MIT-litsentsi](LICENSE) all. James Legge 1882. aasta ingliskeelne tekst (`legge.json`) on avalikus omandis.
 
-Virtuaalmündi kullipoolel olev kotkas on ikoon „Eagle emblem“ saidilt [game-icons.net](https://game-icons.net) litsentsiga [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); originaalfail on `icons/eagle-emblem.svg`.
+Virtuaalmündi kullipoolel olev kull on selle projekti enda joonistus (SVG `index.html`-is, sümbol `#kull-ikoon`) ja kuulub samuti MIT-litsentsi alla.
 
 ## Tehniline
 
